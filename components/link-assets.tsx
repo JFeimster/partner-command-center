@@ -10,7 +10,7 @@ export function LinkAssets({ links }: { links: SavedLink[] }) {
   const safeLinks = links.filter((link) => {
     try {
       const url = new URL(link.url);
-      return url.protocol === "https:" && url.hostname === "capital.distilledfunding.com" && !url.username && !url.password && !url.port;
+      return url.protocol === "https:" && ["capital.distilledfunding.com", "distilled-go.vercel.app"].includes(url.hostname) && !url.username && !url.password && !url.port;
     } catch {
       return false;
     }

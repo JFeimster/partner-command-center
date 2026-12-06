@@ -1958,6 +1958,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      partner_link_catalog: { Args: Record<PropertyKey, never>; Returns: { destination_id: string; destination_name: string; link_type: string }[] }
+      create_studio_link: { Args: { p_destination_id: string; p_campaign: string; p_channel: string }; Returns: string }
       brokerflow_apply_review_action: {
         Args: {
           p_action: string
