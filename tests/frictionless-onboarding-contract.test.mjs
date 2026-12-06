@@ -28,7 +28,7 @@ test('trusted Join intake is form-scoped, consent-gated, and idempotent', () => 
 
 test('verified-email callback invokes the canonical scoped claim RPC', () => {
   assert.match(callback, /supabase\.rpc\("claim_partner_portal_access"\)/);
-  assert.match(callback, /\/dashboard\/onboarding/);
+  assert.match(callback, /if \(!claimError\).*postClaimPath\(safeNext\)/);
   assert.doesNotMatch(noAccess, /claimPartnerPortalAccess/);
 });
 
