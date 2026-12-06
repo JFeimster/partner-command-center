@@ -42,7 +42,7 @@ create unique index if not exists tracking_links_studio_identity_idx
 
 create or replace function public.create_studio_link(p_destination_id text, p_campaign text, p_channel text)
 returns text language plpgsql security definer set search_path = '' as $$
-declare a public.partner_portal_accounts%rowtype; result text;
+declare a public.partner_portal_accounts%rowtype; result text; new_slug text;
 begin
   if p_campaign is null or length(p_campaign) > 80 or p_campaign ~ '[[:cntrl:]]'
      or p_channel not in ('email','social','website','other') then
@@ -57,9 +57,10 @@ begin
   if not found or not exists (select 1 from public.partner_link_catalog() c where c.destination_id = p_destination_id) then
     raise exception 'Not authorized or destination unavailable' using errcode = '42501';
   end if;
+  new_slug := 'p-' || replace(gen_random_uuid()::text,'-','');
   insert into public.tracking_links(organization_id,partner_id,slug,destination_url,campaign,is_active,created_by,metadata)
-  values(a.organization_id,a.partner_id,'p-' || replace(gen_random_uuid()::text,'-',''),
-    'https://distilledfunding.com/',trim(p_campaign),true,(select auth.uid()),
+  values(a.organization_id,a.partner_id,new_slug,
+    'https://distilled-go.vercel.app/' || new_slug,trim(p_campaign),true,(select auth.uid()),
     jsonb_build_object('studio','1','destination_id',p_destination_id,'channel',p_channel))
   on conflict (organization_id,partner_id,(metadata->>'destination_id'),(metadata->>'channel'),(coalesce(campaign, '')))
     where metadata->>'studio' = '1'
