@@ -270,7 +270,7 @@ export async function getPartnerLinks() {
       label: row.campaign || row.slug,
       url: /^p-[0-9a-f]{32}$/.test(row.slug) ? `https://distilled-go.vercel.app/${row.slug}` : row.destination_url,
       destinationUrl: /^p-[0-9a-f]{32}$/.test(row.slug) ? `https://distilled-go.vercel.app/${row.slug}` : row.destination_url,
-      clicks: undefined,
+      clicks: row.metadata && typeof row.metadata === "object" && !Array.isArray(row.metadata) && typeof row.metadata.redirect_requests === "number" ? row.metadata.redirect_requests : undefined,
       createdAt: row.created_at
     }))
   };

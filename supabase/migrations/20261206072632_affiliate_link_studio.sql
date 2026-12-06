@@ -63,17 +63,18 @@ begin
     jsonb_build_object('studio','1','destination_id',p_destination_id,'channel',p_channel))
   on conflict (organization_id,partner_id,(metadata->>'destination_id'),(metadata->>'channel'),(coalesce(campaign, '')))
     where metadata->>'studio' = '1'
-  do update set updated_at = public.tracking_links.updated_at
+  do update set updated_at = public.tracking_links.updated_at where public.tracking_links.is_active
   returning slug into result;
+  if result is null then raise exception 'Existing link is disabled' using errcode = '42501'; end if;
   return result;
 end $$;
 revoke all on function public.create_studio_link(text,text,text) from public, anon;
 grant execute on function public.create_studio_link(text,text,text) to authenticated;
 
 create or replace function public.resolve_studio_link(p_slug text)
-returns text language sql stable security definer set search_path = '' as $$
+returns text language sql volatile security definer set search_path = '' as $$
   with target as (
-    select l.organization_id, l.metadata->>'destination_id' as destination_id
+    select l.id, l.organization_id, l.metadata->>'destination_id' as destination_id
       from public.tracking_links l
       join public.organizations o on o.id=l.organization_id and o.slug='moonshine-capital' and o.status='active'
       join public.partners p on p.id=l.partner_id and p.organization_id=l.organization_id and p.status='active'
@@ -83,11 +84,11 @@ returns text language sql stable security definer set search_path = '' as $$
          join public.roles r on r.id=m.role_id and r.key='partner_portal'
          where a.organization_id=l.organization_id and a.partner_id=l.partner_id and a.status='active')
   ), latest as (
-    select r.registry,r.import_summary,t.destination_id
+    select r.registry,r.import_summary,t.destination_id,t.id
       from target t join public.offer_registry_revisions r on r.organization_id=t.organization_id
      order by r.created_at desc limit 1
-  )
-  select d->>'url' from latest r
+  ), approved as (
+  select r.id, d->>'url' as url from latest r
     cross join lateral jsonb_array_elements(r.registry->'destinations') d
     cross join lateral jsonb_array_elements(r.import_summary->'catalog_access_policy'->'owned') p
    where d->>'id'=r.destination_id and p->>'destination_id'=r.destination_id
@@ -97,7 +98,15 @@ returns text language sql stable security definer set search_path = '' as $$
      and d->>'verification_status'='verified' and d->>'referral_candidate'='false'
      and d->>'url' like 'https://%'
      and (d->>'expires_at' is null or (d->>'expires_at')::timestamptz > now())
-   limit 1;
+   limit 1
+  ), recorded as (
+    update public.tracking_links l
+       set metadata = jsonb_set(l.metadata, '{redirect_requests}',
+         to_jsonb(case when l.metadata->>'redirect_requests' ~ '^[0-9]{1,12}$'
+           then (l.metadata->>'redirect_requests')::bigint + 1 else 1 end), true)
+      from approved a where l.id=a.id and l.is_active
+      returning a.url
+  ) select url from recorded;
 $$;
 revoke all on function public.resolve_studio_link(text) from public;
 grant execute on function public.resolve_studio_link(text) to anon, authenticated;
