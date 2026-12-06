@@ -257,7 +257,7 @@ export async function getPartnerLinks() {
   if (!partnerId) return { items: [] as { id: string; label: string; url: string; destinationUrl?: string; clicks?: number; createdAt?: string }[] };
   const { data, error } = await supabase
     .from("tracking_links")
-    .select("id,slug,destination_url,campaign,created_at")
+    .select("id,slug,destination_url,campaign,created_at,metadata")
     .eq("organization_id", session.organizationId)
     .eq("partner_id", partnerId)
     .eq("is_active", true)
@@ -268,9 +268,9 @@ export async function getPartnerLinks() {
     items: (data ?? []).map((row) => ({
       id: row.id,
       label: row.campaign || row.slug,
-      url: row.destination_url,
-      destinationUrl: row.destination_url,
-      clicks: undefined,
+      url: /^p-[0-9a-f]{32}$/.test(row.slug) ? `https://distilled-go.vercel.app/${row.slug}` : row.destination_url,
+      destinationUrl: /^p-[0-9a-f]{32}$/.test(row.slug) ? `https://distilled-go.vercel.app/${row.slug}` : row.destination_url,
+      clicks: row.metadata && typeof row.metadata === "object" && !Array.isArray(row.metadata) && typeof row.metadata.redirect_requests === "number" ? row.metadata.redirect_requests : undefined,
       createdAt: row.created_at
     }))
   };

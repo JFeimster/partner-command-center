@@ -1,6 +1,5 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -40,43 +39,20 @@ export async function submitPartnerReferral(formData: FormData) {
 }
 
 const linkSchema = z.object({
-  destination_url: z.url().max(2048),
-  campaign: z.string().trim().max(80).optional()
+  destination_id: z.string().min(1).max(120),
+  campaign: z.string().trim().max(80),
+  channel: z.enum(["email", "social", "website", "other"])
 });
 
 export async function createPartnerTrackingLink(formData: FormData) {
   const parsed = linkSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) redirect("/dashboard/links?error=check-link");
-  const destination = new URL(parsed.data.destination_url);
-  if (destination.protocol !== "https:" || destination.hostname !== "capital.distilledfunding.com") {
-    redirect("/dashboard/links?error=destination");
-  }
-  const session = await requirePartnerSession();
+  await requirePartnerSession();
   const supabase = await createServerSupabaseClient();
-  const { data: account, error: accountError } = await supabase
-    .from("partner_portal_accounts")
-    .select("partner_id")
-    .eq("organization_id", session.organizationId)
-    .eq("user_id", session.userId)
-    .eq("status", "active")
-    .maybeSingle();
-  if (accountError || !account) redirect("/dashboard/links?error=account");
-  const { data: partner, error: partnerError } = await supabase
-    .from("partners")
-    .select("partner_code")
-    .eq("organization_id", session.organizationId)
-    .eq("id", account.partner_id)
-    .maybeSingle();
-  if (partnerError || !partner?.partner_code) redirect("/dashboard/links?error=account");
-  destination.searchParams.set("ref", partner.partner_code);
-  if (parsed.data.campaign) destination.searchParams.set("campaign", parsed.data.campaign);
-  const slugBase = `${partner.partner_code}-${parsed.data.campaign || "referral"}`
-    .toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 58);
-  const slug = `${slugBase}-${randomUUID().replaceAll("-", "").slice(0, 8)}`;
-  const { error } = await supabase.rpc("create_partner_tracking_link", {
-    p_slug: slug,
-    p_destination_url: destination.toString(),
-    p_campaign: parsed.data.campaign ?? ""
+  const { error } = await supabase.rpc("create_studio_link", {
+    p_destination_id: parsed.data.destination_id,
+    p_campaign: parsed.data.campaign,
+    p_channel: parsed.data.channel
   });
   if (error) redirect("/dashboard/links?error=save");
   revalidatePath("/dashboard/links");
