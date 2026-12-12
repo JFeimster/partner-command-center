@@ -13,6 +13,16 @@ export type PartnerResource = {
 // Keep this list limited to assets that have a working destination today.
 export const partnerResources: PartnerResource[] = [
   {
+    id: "capital-signal-studio",
+    title: "Capital Signal campaign builder",
+    category: "Marketing",
+    description: "Prepare branded campaign drafts and export creative briefs. Review copy, destination, disclosure and brand permissions before using any output.",
+    href: "https://capital-signal-template-engine.vercel.app/tools/capital-signal-prompt-builder.html",
+    audience: ["Funding brokers", "Affiliate partners", "Referral partners", "Community connectors", "Operators"],
+    keywords: ["campaign", "graphics", "marketing", "affiliate", "creative"],
+    action: "Open campaign builder"
+  },
+  {
     id: "funding-readiness",
     title: "Funding readiness checklist",
     category: "Readiness",
