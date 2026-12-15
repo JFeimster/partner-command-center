@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {eligible,evidenceHash,matchesDeal}=require('../lib/funding-crm-operator');
+const r={request_id:'tally:w4R2Ad:sample',organization_id:'org',notion_page_id:'page',classification:'business',applicant:{name:'Test',email:'test@example.com'},consent:{status:'granted',granted:true,contact:'yes',privacy:'yes',version:'funding-2026-12-15-v1',recorded_at:'2026-12-15T10:00:00Z'}};
+test('approval is bound to exact evidence and identity',()=>{assert.equal(eligible(r),true);assert.equal(eligible({...r,consent:{...r.consent,contact:'no'}}),false);assert.notEqual(evidenceHash(r),evidenceHash({...r,classification:'personal'}));assert.notEqual(evidenceHash(r),evidenceHash({...r,applicant:{...r.applicant,email:'other@example.com'}}));});
+test('reconciliation accepts only exact request and email',()=>{const deal={id:'123',properties:{description:'External event ID: '+r.request_id+'\nApplicant email: test@example.com'}};assert.equal(matchesDeal(r,deal),true);assert.equal(matchesDeal({...r,request_id:r.request_id+'2'},deal),false);assert.equal(matchesDeal({...r,applicant:{email:'other@example.com'}},deal),false);});
