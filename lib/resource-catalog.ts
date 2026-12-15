@@ -13,6 +13,16 @@ export type PartnerResource = {
 // Keep this list limited to assets that have a working destination today.
 export const partnerResources: PartnerResource[] = [
   {
+    id: "funding-any-reason",
+    title: "Funding for ANY Reason",
+    category: "Referrals",
+    description: "Create your own tracked link to the approved funding request widget in Affiliate Link Studio. Funding requests are reviewed; approval is not guaranteed.",
+    href: "/dashboard/links",
+    audience: ["Funding brokers", "Affiliate partners", "Referral partners", "Community connectors"],
+    keywords: ["funding", "widget", "intake", "attribution", "share"],
+    action: "Create tracked funding link"
+  },
+  {
     id: "capital-signal-studio",
     title: "Capital Signal campaign builder",
     category: "Marketing",
