@@ -8,3 +8,6 @@ Remaining activation prerequisites: authenticated operator approval persisted an
 
 ## Operator invocation
 The operator action now loads the persisted exact-evidence approval and invokes the private dispatch primitive with enabled=false. The readiness action cannot send to HubSpot, even if a deployment environment flag changes. Live activation requires a separate explicitly authorized code change. The approval loader is passed to the worker for fresh evidence validation. No scheduling or public endpoint is introduced.
+
+## Approval revisions and reconciliation
+Approval history is append-only. Only the latest receipt can authorize current evidence. Reapproval requires a fresh operator confirmation and expected revision; the service-only RPC serializes the request and preserves prior receipts. The reconciliation RPC binds only an explicitly reconciliation_required attempt with matching request, organization, page and attempt ID. A creating attempt is never reclaimed based on age; unresolved creating attempts require separate incident investigation and an explicit uncertain-state transition. Live dispatch remains hard-disabled. Apply the additive revision migration before releasing the new UI.

@@ -10,7 +10,7 @@ export async function fundingOperatorAction(form:FormData){
  let result="blocked";
  if(r && form.get("evidence_hash")===evidenceHash(r)){
    if(form.get("operation")==="dispatch" && form.get("confirm")==="on")result=await invokeApprovedDispatch(db,r);
-   if(form.get("operation")==="approve" && form.get("confirm")==="on")result=await approveFunding(db,r,session.userId);
+   if(form.get("operation")==="approve" && form.get("confirm")==="on")result=await approveFunding(db,r,session.userId,/^\d+$/.test(String(form.get("approval_revision")??""))?Number(form.get("approval_revision")):NaN);
    if(form.get("operation")==="reconcile" && form.get("confirm")==="on")result=await reconcileFunding(db,r,String(form.get("deal_id")||""));
  }
  redirect("/operator/funding?request_id="+encodeURIComponent(id)+"&result="+encodeURIComponent(result));
