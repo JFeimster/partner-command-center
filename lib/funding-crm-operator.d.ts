@@ -4,7 +4,9 @@ export function loadCanonicalFundingRequest(id:string,organizationId:string):Pro
 export function eligible(r:FundingRecord):boolean;
 export function evidenceHash(r:FundingRecord):string;
 export function loadApproval(db:SupabaseClient,r:FundingRecord):Promise<{approved:boolean;approved_at:string}|null>;
-export function approveFunding(db:SupabaseClient,r:FundingRecord,userId:string):Promise<string>;
+export function approveFunding(db:SupabaseClient,r:FundingRecord,userId:string,expectedRevision:number):Promise<string>;
 export function reconcileFunding(db:SupabaseClient,r:FundingRecord,dealId:string):Promise<string>;
 
 export function invokeApprovedDispatch(db:SupabaseClient,r:FundingRecord):Promise<string>;
+
+export function approvalState(db:SupabaseClient,r:FundingRecord):Promise<{approval:{approved:boolean;approved_at:string}|null;revision:number;stale:boolean}>;
