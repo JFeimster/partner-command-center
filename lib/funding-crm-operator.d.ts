@@ -6,3 +6,5 @@ export function evidenceHash(r:FundingRecord):string;
 export function loadApproval(db:SupabaseClient,r:FundingRecord):Promise<{approved:boolean;approved_at:string}|null>;
 export function approveFunding(db:SupabaseClient,r:FundingRecord,userId:string):Promise<string>;
 export function reconcileFunding(db:SupabaseClient,r:FundingRecord,dealId:string):Promise<string>;
+
+export function invokeApprovedDispatch(db:SupabaseClient,r:FundingRecord):Promise<string>;
