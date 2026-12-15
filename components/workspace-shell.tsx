@@ -20,6 +20,7 @@ const partnerNav = [
 const operatorNav = [
   { label: "Overview", href: "/operator", icon: Home },
   { label: "Applications", href: "/operator/applications", icon: ClipboardList },
+  { label: "Funding review", href: "/operator/funding", icon: ClipboardList },
   { label: "Referrals", href: "/operator/referrals", icon: Waypoints },
   { label: "Partners", href: "/operator/partners", icon: Users },
   { label: "Follow-up tasks", href: "/operator/tasks", icon: Activity },
