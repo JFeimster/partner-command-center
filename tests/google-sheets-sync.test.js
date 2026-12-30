@@ -39,8 +39,11 @@ test('exact money refuses to invent a number from a range', () => {
   assert.equal(exactMoney('$50,000+'), '');
 });
 
-test('status normalization prioritizes terminal funding states', () => {
-  assert.equal(normalizedStatus('Declined - Time in business was too short'), 'Closed Lost');
+test('status normalization distinguishes provider outcomes from terminal funding states', () => {
+  assert.equal(normalizedStatus('Declined - Time in business was too short'), 'New');
+  assert.equal(normalizedStatus('Not funded'), 'New');
+  assert.equal(normalizedStatus('No Quote'), 'New');
+  assert.equal(normalizedStatus('Closed Lost'), 'Closed Lost');
   assert.equal(normalizedStatus('Funded'), 'Closed Won');
   assert.equal(normalizedStatus('Submission started'), 'Submission Started');
 });
@@ -272,4 +275,22 @@ test('positional append writes records and phone as typed literal cells from A t
  assert.equal(cells[12].userEnteredValue.stringValue,'a@example.com');assert.equal(cells[13].userEnteredValue.stringValue,'+15550101010');
  assert.equal(cells[45].userEnteredValue.stringValue,'a@example.com');
  assert.equal(normalizedStatus('Submission received'),'Submitted');assert.equal(normalizedSubstage('Submission received'),'Intake Received');
+});
+
+test('provider outcome records an audit note without changing existing stage, active route or terminal disposition',()=>{
+ const index=column=>[...column].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1;
+ for (const old of ['Under Review','Closed Won','Closed Lost']) {
+   const row=new Array(46).fill('');
+   row[index('W')]=row[index('Y')]=old; row[index('X')]='Operator substage'; row[index('AM')]='Event date: 2026-12-20T12:00:00Z';
+   const event={name:'Sample Applicant',email:'sample@example.test',external_event_id:'decline-1',email_date:'2026-12-21T12:00:00Z',status:'Declined',routing_outcome:'Declined - revenue too low',route_detected:'BankBreezy'};
+   const change=safeApplicantUpdateValues(event,{},row);
+   for(const col of ['U','W','X','Y']) assert.equal(col in change,false,col);
+   assert.match(change.AM,/Provider result \(not whole-case closure\): Declined/);
+   const next=safeApplicantUpdateValues({...event,status:'Bank Connection Pending'}, {}, row);
+   if(old!=='Under Review') assert.equal('Y' in next,false);
+   else assert.equal(next.Y,'Bank Connection Pending');
+   const initial=applicantValues(event,{}, {isNew:true});
+   assert.equal(initial.Y,'New');
+   assert.match(initial.AM,/Declined/);
+ }
 });

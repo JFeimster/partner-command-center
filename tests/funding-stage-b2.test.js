@@ -8,7 +8,7 @@ test('map explicit events to the live funding pipeline',()=>{
  for(const s of ['Bank Connection Pending','Documents Requested','Application incomplete','Missing Info','Applicant Action Needed']) a.equal(stage(s),'1524762151');
  a.equal(stage('Submitted to Funder'),'1524762152'); a.equal(stage('Under review'),'1524762152');
  a.equal(stage('Offer Received'),'presentationscheduled'); a.equal(stage('Offer Presented'),'decisionmakerboughtin');
- a.equal(stage('Funded'),'closedwon'); a.equal(stage('not_qualified'),'closedlost'); a.equal(stage('contract_sent'),'contractsent');
+ a.equal(stage('Funded'),'closedwon'); a.equal(stage('not_qualified'),null); a.equal(stage('contract_sent'),'contractsent');
 });
 test('preserve terminal, later and foreign stages; allow newer explicit applicant-action notices',()=>{
  const deal=(dealstage,pipeline='default')=>({properties:{pipeline,dealstage}});
@@ -31,4 +31,10 @@ test('renamed HubSpot labels and existing labels resolve to the same native stag
   a.equal(stage(current),id); a.equal(stage(legacy),id);
   a.equal(stage(current.toUpperCase().replace(/\s*([/&])\s*/g,'$1')),id);
  }
+});
+
+test('provider-only outcomes never map to whole-case closed stages',()=>{
+ for (const s of ['Declined','Declined - revenue too low','Not Qualified','No Quote','$0 / No Quote','Provider declined','Client file closed','Not funded','Unfunded','Withdrawn']) a.equal(stage(s),null,s);
+ for (const s of ['Funded','Closed Won']) a.equal(stage(s),'closedwon');
+ for (const s of ['Closed Lost','Funding request withdrawn','Applicant withdrew funding request']) a.equal(stage(s),'closedlost');
 });

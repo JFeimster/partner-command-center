@@ -178,3 +178,23 @@ test('historical replay may retain CRM profile but never creates an active deal'
    assert.ok(calls.every(url=>url.endsWith('/search')));
  }finally{global.fetch=oldFetch;if(oldToken===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=oldToken;}
 });
+
+test('new provider decline is open; matched provider decline appends evidence without changing stage',async()=>{
+ const prev=process.env.HUBSPOT_PRIVATE_APP_TOKEN,oldFetch=global.fetch;
+ process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';
+ try {
+   for(const id of [null,'existing']){
+     const calls=[];
+     global.fetch=async(url,options={})=>{
+       calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});
+       if(String(url).endsWith('/search')) return new Response(JSON.stringify({results:id?[{id,properties:{pipeline:'default',dealstage:'1524762152',description:'Applicant email: sample@example.test\nExternal event ID: old\nOriginal email date: 2026-12-20T00:00:00Z',hs_next_step:'Review available options'}}]:[]}),{status:200});
+       return new Response(JSON.stringify({id:id||'created'}),{status:200});
+     };
+     await upsertApplicantDeal({name:'Sample Applicant',email:'sample@example.test',external_event_id:'new',status:'Declined',routing_outcome:'Declined - revenue too low',route_detected:'BankBreezy',email_date:'2026-12-21T00:00:00Z'},null);
+     const write=calls.at(-1);
+     assert.match(write.body.properties.description,/Provider result \(not whole-case closure\): Declined - revenue too low/);
+     if(id){assert.equal(write.method,'PATCH');assert.equal('dealstage' in write.body.properties,false);assert.equal(write.body.properties.hs_next_step,'Review available options');}
+     else {assert.equal(write.method,'POST');assert.equal(write.body.properties.dealstage,'1524762150');}
+   }
+ }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
+});

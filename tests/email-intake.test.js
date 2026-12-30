@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('assert');
+const test = require('node:test');
 const intake = require('../lib/email-intake');
 
 (function run() {
@@ -302,3 +303,18 @@ const intake = require('../lib/email-intake');
  assert.equal(intake.externalId({...input,text:input.text.replace('Subject: New Tally Form Submission for Funding for ANY Reason \u{1F4B5}','Subject: Unrelated notification')}),'<native-forward@example.com>');
  assert.equal(intake.externalId({...input,text:input.text.replace(/^Original Message-ID:.*\n/m,'').replace(/^Source Gmail ID:.*\n/m,'')+'\nOriginal Message-ID: <injected@example.com>\nSource Gmail ID: 1234567890abcdef'}),'<native-forward@example.com>');
 }
+
+test('funding results require positive confirmation; decline or no quote is only a provider outcome',()=>{
+ const parse=(subject,text='Name: Sample Applicant\nEmail: sample@example.test')=>intake.parseApplicant({subject,text});
+ for(const s of ['Applicant not funded','Client was not funded','Funding has not been completed']) assert.notEqual(parse(s).status,'Funded',s);
+ for(const s of ['Was the client funded?','When the applicant is funded','Awaiting funded status','If client has been funded']) assert.notEqual(parse(s).status,'Funded',s);
+ assert.notEqual(parse('Application update','If the client has been funded, contact us.').status,'Funded');
+ assert.notEqual(parse('Client was not funded','Client has been funded.').status,'Funded');
+ assert.equal(parse('Your client has been funded').status,'Funded');
+ assert.equal(parse('Application update','Client Sample Applicant has been funded.').status,'Funded');
+ assert.equal(parse('$0 / No Quote').status,'No Quote');
+ assert.equal(parse('Application update','Result: $0 / No Quote').status,'No Quote');
+ assert.equal(parse('No quote').routingOutcome,'No Quote');
+ assert.equal(parse('Application update','No Quote').status,'No Quote');
+ assert.equal(parse('Application update','Client Sample Applicant has not been funded.').status,'Not Funded');
+});

@@ -149,7 +149,7 @@ test('email update projection preserves lifecycle fields and keeps identity fiel
 });
 
 
-test('new declined email leads start in terminal Notion lifecycle without changing update behavior', () => {
+test('provider decline starts a nonterminal Notion case and preserves existing lifecycle', () => {
   const props = buildEmailFundingLeadProperties({
     external_event_id: 'declined-1',
     name: 'Earl Woodman',
@@ -158,17 +158,18 @@ test('new declined email leads start in terminal Notion lifecycle without changi
     route_detected: 'BankBreezy'
   });
 
-  assert.equal(props['Lead Status'].status.name, 'Lost');
-  assert.equal(props['Review Status'].status.name, 'Declined');
+  assert.equal(props['Lead Status'].status.name, 'New');
+  assert.equal(props['Review Status'].status.name, 'Received');
 
   const update = buildEmailFundingLeadProperties({
     external_event_id: 'declined-2',
     name: 'Earl Woodman',
     email: 'earl@example.com',
     status: 'Declined'
-  }, { isUpdate: true });
+  }, { isUpdate: true, applyLifecycle: true });
   assert.equal('Lead Status' in update, false);
   assert.equal('Review Status' in update, false);
+  assert.match(update['API Payload'].rich_text[0].text.content,/provider_only/);
 });
 
 
@@ -282,4 +283,16 @@ test('Notion exact email event replay reuses the existing page without creating 
     if (previousDatabase === undefined) delete process.env.NOTION_FUNDING_LEADS_DB_ID;
     else process.env.NOTION_FUNDING_LEADS_DB_ID = previousDatabase;
   }
+});
+
+test('explicit whole-case closure and confirmed funding map correctly without reopening historic terminal case',()=>{
+ for (const [input,lead,review] of [['Closed Lost','Lost','Declined'],['Funded','Won','Funded'],['Not Funded','New','Received'],['No Quote','New','Received']]) {
+   const props=buildEmailFundingLeadProperties({name:'Sample Applicant',email:'sample@example.test',status:input});
+   assert.equal(props['Lead Status'].status.name,lead); assert.equal(props['Review Status'].status.name,review);
+ }
+ for(const state of ['Won','Lost','Closed']) {
+   const existing={created_time:'2026-12-20T00:00:00Z',properties:{'Lead Status':{status:{name:state}}}};
+   assert.equal(shouldApplyEmailLifecycle(existing,{status:'Bank Connection Pending',email_date:'2026-12-21T00:00:00Z'}),false);
+ }
+ assert.equal(shouldApplyEmailLifecycle({created_time:'2026-12-20T00:00:00Z',properties:{}},{status:'Declined',email_date:'2026-12-21T00:00:00Z'}),false);
 });
