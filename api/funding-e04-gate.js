@@ -12,13 +12,13 @@ function resultTime(b,now=Date.now()){
  if(Number.isFinite(exact))return exact>=CUTOVER&&exact<=now&&now-exact<7*86400000?exact:NaN;
  const submitted=Date.parse(b.submitted_at),day=Date.parse(b.quoted_on);
  if(typeof b.quoted_on!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.quoted_on)||!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==b.quoted_on||!Number.isFinite(submitted)||submitted<CUTOVER||submitted>now||day>now||now-day>=7*86400000||day+86400000<submitted)return NaN;
- // A conservative contact/reply check uses the actual confirmed submission time or reported result day.
+ // Use actual confirmed submission time or reported result day; never invent a timestamp.
  return Math.max(submitted,day);
 }
 const valid=(b,now=Date.now())=>ID.test(b.request_id)&&/^\d{3,15}$/.test(b.referral_id)&&!PILOTS.has(b.referral_id)&&!PILOT_REQUESTS.has(b.request_id)&&
  b.outcome==='no_quote'&&b.identity_verified===true&&Number.isFinite(resultTime(b,now));
-async function resolve(db,b,request=hubspotRequest) {
- if(!valid(b))return {outcome:'review'};
+async function resolve(db,b,request=hubspotRequest,now=Date.now()) {
+ if(!valid(b,now))return {outcome:'review'};
  const org=await db.from('organizations').select('id').eq('slug','moonshine-capital').eq('status','active').single();
  if(org.error||!org.data?.id)throw Error('organization');
  const tenant=org.data.id;
@@ -31,13 +31,13 @@ async function resolve(db,b,request=hubspotRequest) {
  const any=await db.from('lead_events').select('id,lead_id,payload').eq('organization_id',tenant).or('idempotency_key.eq.'+key+',idempotency_key.eq.funding.e04.request:'+b.request_id).limit(3);
  if(any.error)throw Error('ledger');
  if(any.data?.length)return {outcome:'duplicate'};
- const contacts=await request('/crm/v3/objects/contacts/search',{method:'POST',body:{filterGroups:[{filters:[{propertyName:'email',operator:'EQ',value:email}]}],properties:['email','hs_email_optout','hs_email_last_reply_date'],limit:2}});
+ const contacts=await request('/crm/v3/objects/contacts/search',{method:'POST',body:{filterGroups:[{filters:[{propertyName:'email',operator:'EQ',value:email}]}],properties:['email','hs_email_optout'],limit:2}});
  if(contacts.total!==1||clean(contacts.results?.[0]?.properties?.email).toLowerCase()!==email)return {outcome:'review'};
  const c=contacts.results[0];
- if(c.properties.hs_email_optout==='true'||Date.parse(c.properties.hs_email_last_reply_date)>=resultTime(b))return {outcome:'skip'};
- const messages=await request('/crm/v3/objects/emails/search',{method:'POST',body:{filterGroups:[{filters:[{propertyName:'associations.contact',operator:'EQ',value:String(c.id)},{propertyName:'hs_timestamp',operator:'GTE',value:String(resultTime(b)-30*86400000)}]}],properties:['hs_email_subject','hs_email_direction','hs_email_status','hs_timestamp'],limit:100}});
- if(messages.paging?.next)return {outcome:'review'};
- if((messages.results||[]).some(e=>{const p=e.properties||{};return p.hs_email_status==='SENT'&&p.hs_email_direction!=='INCOMING_EMAIL'&&/update on your funding request/i.test(p.hs_email_subject||'') || p.hs_email_direction==='INCOMING_EMAIL'&&Date.parse(p.hs_timestamp)>=resultTime(b)}))return {outcome:'skip'};
+ // A prior introduction, inbound reply, appointment or other funding discussion is not proof
+ // the particular no-quote result was communicated. The operator verifies the exact case's
+ // correspondence; the durable request/referral ledger independently blocks automated duplicates.
+ if(c.properties.hs_email_optout==='true')return {outcome:'skip'};
  return {outcome:'allow',tenant,lead:l,key,notion,email,firstName:clean(l.first_name)};
 }
 async function handler(req,res){
@@ -73,3 +73,5 @@ async function handler(req,res){
 }
 module.exports=handler;
 module.exports.valid=valid;
+
+module.exports.resolve=resolve;
