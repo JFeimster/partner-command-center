@@ -289,3 +289,44 @@ test('trusted Tally contact mapping fills only returned blank native fields, pre
   assert.equal(p.address,'123 Example Street');assert.ok(!('date_of_birth' in p));assert.ok(!('purpose'in p));assert.ok(!('company'in p));
  }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
 });
+
+
+test('fresh trusted Tally initializes lead status and lifecycle only where no established relationship exists',async()=>{
+ const prev=process.env.HUBSPOT_PRIVATE_APP_TOKEN,oldFetch=global.fetch;process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';
+ const base={email:'sample@example.test',firstname:'Example',lastname:'Person',hs_lead_status:null,lifecyclestage:null,
+   notes_last_contacted:null,num_contacted_notes:'0',num_associated_deals:'0',partnercode:null,partnerstatus:null};
+ const applicant={name:'Example Person',email:base.email,route_detected:'Tally Funding Intake'};
+ try {
+  for(const [record,initialize,expected] of [
+    [null,true,{hs_lead_status:'NEW',lifecyclestage:'lead'}],
+    [null,false,{}],
+    [base,true,{hs_lead_status:'NEW',lifecyclestage:'lead'}],
+    [{...base,lifecyclestage:'lead'},true,{hs_lead_status:'NEW'}],
+    [{...base,hs_lead_status:'NEW'},true,{lifecyclestage:'lead'}],
+    [{...base,lifecyclestage:'opportunity'},true,{}],
+    [{...base,lifecyclestage:'customer'},true,{}],
+    [{...base,hs_lead_status:'CONNECTED'},true,{}],
+    [{...base,notes_last_contacted:'2026-12-30T14:00:00Z'},true,{}],
+    [{...base,num_contacted_notes:'1'},true,{}],
+    [{...base,num_associated_deals:'1'},true,{}],
+    [{...base,partnerstatus:'Active'},true,{}],
+    [{email:base.email,firstname:base.firstname,lastname:base.lastname},true,{}],
+    [base,false,{}]
+  ]) {
+   const calls=[];
+   global.fetch=async(url,options={})=>{
+    calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});
+    return new Response(JSON.stringify(String(url).endsWith('/search')?{results:record?[{id:'123',properties:record}]:[]}:{id:'123'}),{status:200});
+   };
+   await upsertApplicantContact(applicant,{tallyFields:{},initializeTallyStatus:initialize});
+   const write=calls.find(c=>!c.url.endsWith('/search'))?.body?.properties||{};
+   const status=Object.fromEntries(Object.entries(write).filter(([k])=>['hs_lead_status','lifecyclestage'].includes(k)));
+   assert.deepEqual(status,expected);
+   assert.equal('hs_content_membership_status' in write,false);
+   assert.ok(calls.every(c=>!c.body?.properties?.includes?.('hs_content_membership_status')));
+  }
+  const calls=[];global.fetch=async(url,options={})=>{calls.push({url:String(url),method:options.method,body:options.body&&JSON.parse(options.body)});return new Response(JSON.stringify(String(url).endsWith('/search')?{results:[]}:{id:'123'}),{status:200});};
+  await upsertApplicantContact({...applicant,route_detected:'BankBreezy'},{tallyFields:{},initializeTallyStatus:true});
+  assert.ok(!('hs_lead_status'in calls.at(-1).body.properties));assert.ok(!('lifecyclestage'in calls.at(-1).body.properties));
+ }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
+});

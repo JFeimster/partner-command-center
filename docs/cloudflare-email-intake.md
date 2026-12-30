@@ -67,6 +67,10 @@ Only the existing trusted original Tally forward with the validated original Gma
 
 The requested funding band is set only when the actual response exactly matches an existing option or its equivalent adjacent whole-dollar bracket (e.g., $50,000–$99,999 maps to the existing $50,000–$100,000 band). An incompatible band is not forced into a nearby option; retain the original amount response in the deal description. The verified requested funding type is retained as explicit applicant text in the source note and deal description, not confused with loan purpose, marketing consent, or approval. No additional company, revenue, credit score, social-sync DOB field, traffic-source property or custom schema is created or filled from assumptions. DOB, street address and ZIP are passed to the contact write only, never added to deal/provenance notes, other sinks, responses or logs. The existing Tally raw preview is omitted from downstream payloads, and validation failures are reported without echoing the sensitive values.
 
+#### Lead status and lifecycle defaults
+
+A fresh authenticated original Tally funding submission (verified worker receipt, original notification timestamp no more than 30 days old, validated matching source form email) creates a new HubSpot contact with native Lead Status (`hs_lead_status=NEW`) and Lifecycle Stage (`lifecyclestage=lead`). For an existing matching contact these defaults are filled only into explicitly returned blank properties when the contact has no evidence of outreach, associated deals or partner relationship and does not already have a more advanced/non-new value. Unknown history is preserved. Existing nonblank values are never overwritten, including HubSpot Opportunity/Customer lifecycle stages; HubSpot can promote a contact to Opportunity through deal association. The private-content membership property labeled Status (`hs_content_membership_status`) is not funding status and is never read or written by this intake. Historical reconciliation, other routes and marketing membership/consent behavior remain unchanged.
+
 ### Unknown
 
 Unknown messages return:

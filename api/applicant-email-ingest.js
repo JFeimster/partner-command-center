@@ -146,8 +146,13 @@ module.exports = async function applicantEmailIngest(req, res) {
     raw_body_preview: tallyRoute ? '' : parsed.raw_text.slice(0, 1200)
   };
 
+  // Fresh, verified original notification only. Historical reconciliation must
+  // not relabel a contact as a new prospect; HubSpot owns lifecycle advancement.
+  const notificationTime=Date.parse(applicant.email_provenance?.original_notification_at || '');
+  const initializeTallyStatus=Boolean(tally) && workerProvenanceReceipt(body,applicant) &&
+    Number.isFinite(notificationTime) && notificationTime<=Date.now() && Date.now()-notificationTime<=30*86400000;
   const hubspotContact = await capture(async()=>{
-    try {return await upsertApplicantContact(applicant,{tallyFields:tally?.contact || null});}
+    try {return await upsertApplicantContact(applicant,{tallyFields:tally?.contact || null,initializeTallyStatus});}
     catch(error) {
       // CRM validation messages may echo rejected DOB/address values. Do not
       // expose these in the endpoint response or downstream persistence summary.
