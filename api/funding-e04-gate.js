@@ -9,9 +9,9 @@ const clean=v=>String(v??'').trim();
 // The provider activity often exposes the calendar day only. Do not invent an exact quote timestamp.
 function resultTime(b,now=Date.now()){
  const exact=Date.parse(b.quoted_at);
- if(Number.isFinite(exact))return exact>=CUTOVER&&exact<=now&&now-exact<7*86400000?exact:NaN;
+ if(Number.isFinite(exact))return exact>=CUTOVER&&exact<=now?exact:NaN;
  const submitted=Date.parse(b.submitted_at),day=Date.parse(b.quoted_on);
- if(typeof b.quoted_on!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.quoted_on)||!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==b.quoted_on||!Number.isFinite(submitted)||submitted<CUTOVER||submitted>now||day>now||now-day>=7*86400000||day+86400000<submitted)return NaN;
+ if(typeof b.quoted_on!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.quoted_on)||!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==b.quoted_on||!Number.isFinite(submitted)||submitted<CUTOVER||submitted>now||day>now||day+86400000<submitted)return NaN;
  // Use actual confirmed submission time or reported result day; never invent a timestamp.
  return Math.max(submitted,day);
 }
@@ -26,7 +26,7 @@ async function resolve(db,b,request=hubspotRequest,now=Date.now()) {
  if(lead.error)throw Error('lead');
  if(lead.data?.length!==1)return {outcome:'review'};
  const l=lead.data[0], email=clean(l.email).toLowerCase(), notion=l.metadata?.notion_page_id;
- if(!email||email!==clean(b.email).toLowerCase()||!/^[-a-f0-9]{36}$/i.test(notion||'')||['closed','withdrawn','funded','cancelled'].includes(clean(l.status).toLowerCase()))return {outcome:'review'};
+ if(!email||email!==clean(b.email).toLowerCase()||!/^[-a-f0-9]{36}$/i.test(notion||'')||['withdrawn','cancelled','canceled'].includes(clean(l.status).toLowerCase()))return {outcome:'review'};
  const key='funding.e04.dispatch:'+b.referral_id;
  const any=await db.from('lead_events').select('id,lead_id,payload').eq('organization_id',tenant).or('idempotency_key.eq.'+key+',idempotency_key.eq.funding.e04.request:'+b.request_id).limit(3);
  if(any.error)throw Error('ledger');
