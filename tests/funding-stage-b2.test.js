@@ -1,15 +1,20 @@
 'use strict';
 const test=require('node:test'), a=require('node:assert/strict');
 const {stage,advance}=require('../lib/funding-deal-stage');
-test('only exact outcomes map to stages',()=>{
- for(const s of ['not funded','unfunded','manual_review','pending','review','missing','']) a.equal(stage(s),null);
- a.equal(stage('Funded'),'closedwon'); a.equal(stage('not_qualified'),'closedlost');
- a.equal(stage('contract_sent'),'contractsent');
+test('map explicit events to the live funding pipeline',()=>{
+ for(const s of ['not funded','unfunded','manual_review','pending','review','missing','approved','presentation scheduled','decision maker bought in','']) a.equal(stage(s),null);
+ for(const s of ['Submission started','Submission received','Submitted','New Application']) a.equal(stage(s),'1524762150');
+ a.equal(stage('Contact Attempted'),'appointmentscheduled'); a.equal(stage('Pre-Qualified'),'qualifiedtobuy');
+ for(const s of ['Bank Connection Pending','Documents Requested','Application incomplete','Missing Info','Applicant Action Needed']) a.equal(stage(s),'1524762151');
+ a.equal(stage('Submitted to Funder'),'1524762152'); a.equal(stage('Under review'),'1524762152');
+ a.equal(stage('Offer Received'),'presentationscheduled'); a.equal(stage('Offer Presented'),'decisionmakerboughtin');
+ a.equal(stage('Funded'),'closedwon'); a.equal(stage('not_qualified'),'closedlost'); a.equal(stage('contract_sent'),'contractsent');
 });
-test('preserve terminal, later and foreign stages',()=>{
+test('preserve terminal, later and foreign stages; allow newer explicit applicant-action notices',()=>{
  const deal=(dealstage,pipeline='default')=>({properties:{pipeline,dealstage}});
- a.ok(advance(deal('qualifiedtobuy'),'contractsent'));
- a.ok(!advance(deal('closedwon'),'closedlost'));
- a.ok(!advance(deal('contractsent'),'qualifiedtobuy'));
- a.ok(!advance(deal('qualifiedtobuy','other'),'closedwon'));
+ a.ok(advance(deal('1524762150'),'qualifiedtobuy')); a.ok(advance(deal('qualifiedtobuy'),'contractsent'));
+ a.ok(advance(deal('1524762152'),'1524762151')); a.ok(advance(deal('1524762151'),'1524762152'));
+ a.ok(!advance(deal('closedwon'),'closedlost')); a.ok(!advance(deal('closedlost'),'1524762151'));
+ a.ok(!advance(deal('contractsent'),'qualifiedtobuy')); a.ok(!advance(deal('qualifiedtobuy','other'),'closedwon'));
+ a.ok(!advance(deal('qualifiedtobuy'),'invalid')); a.ok(!advance(deal('qualifiedtobuy'),'qualifiedtobuy'));
 });
