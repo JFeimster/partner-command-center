@@ -18,3 +18,17 @@ test('preserve terminal, later and foreign stages; allow newer explicit applican
  a.ok(!advance(deal('contractsent'),'qualifiedtobuy')); a.ok(!advance(deal('qualifiedtobuy','other'),'closedwon'));
  a.ok(!advance(deal('qualifiedtobuy'),'invalid')); a.ok(!advance(deal('qualifiedtobuy'),'qualifiedtobuy'));
 });
+
+test('renamed HubSpot labels and existing labels resolve to the same native stage IDs',()=>{
+ const pairs=[
+  ['Contact & Qualification','Contact Attempted','appointmentscheduled'],
+  ['Funding Route Identified','Pre-Qualified','qualifiedtobuy'],
+  ['Submitted / In Review','Submitted to Funder','1524762152'],
+  ['Applicant Reviewing Offer','Offer Presented','decisionmakerboughtin'],
+  ['Closing / Funding Steps','Contracts Issued','contractsent']
+ ];
+ for (const [current,legacy,id] of pairs) {
+  a.equal(stage(current),id); a.equal(stage(legacy),id);
+  a.equal(stage(current.toUpperCase().replace(/\s*([/&])\s*/g,'$1')),id);
+ }
+});
