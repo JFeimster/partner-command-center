@@ -1,0 +1,4663 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "1.5.0",
+  "title": "Moonshine Capital Email Template Inventory",
+  "generated_at": "2026-12-30T13:02:00Z",
+  "source_inventory": {
+    "path": "email-template-inventory.md",
+    "version": "1.0",
+    "type": "markdown",
+    "source_directory": "Moonshine Capital/Operations"
+  },
+  "scope": "Reviewable template catalog and planned workflows; not a live send, contact enrollment or platform import configuration.",
+  "template_count": 32,
+  "platforms": {
+    "resend": {
+      "templates_url": "https://resend.com/templates",
+      "automations_url": "https://resend.com/automations",
+      "analytics_url": "https://resend.com/emails",
+      "tracking_domain": "links.distilledfunding.com",
+      "open_tracking_enabled": true,
+      "click_tracking_enabled": true
+    },
+    "hubspot": {
+      "personal_templates_url": "https://app.hubspot.com/templates/6891090/",
+      "marketing_emails_url": "https://app.hubspot.com/email/6891090/manage",
+      "personal_template_slots": {
+        "limit": 5,
+        "used": 4,
+        "reserved_for": [
+          "P05"
+        ]
+      }
+    },
+    "wix": {
+      "automation_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar"
+    },
+    "zoho": {
+      "purpose": "Direct mailbox replies and exceptions; no new automated dispatch."
+    }
+  },
+  "defaults": {
+    "approved_brand": "Moonshine Capital",
+    "personal_signoff": "Semper Fidelis, 🫡\nJason",
+    "personal_signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+    "approved_sender_domain": "distilledfunding.com",
+    "marketing_consent_separate": true,
+    "no_unverified_funding_approval": true,
+    "one_automated_dispatch_owner_per_event": true,
+    "rendered_layout_validation_required": true,
+    "notes": "Null means unavailable, unknown or not applicable; proposed triggers/variables are not live contracts unless verified."
+  },
+  "implementation_batches": [
+    {
+      "batch_id": "B01",
+      "order": 1,
+      "name": "Finish P01 Resend cutover and first real verification",
+      "template_ids": [
+        "P01"
+      ],
+      "status": "deployed_pending_live_verification",
+      "details": "Resend active since 8:15 AM ET; legacy HubSpot automatic dispatch retired. First genuine send and CRM association pending."
+    },
+    {
+      "batch_id": "B02",
+      "order": 2,
+      "name": "Finalize E04 provider-response integration, reliable identity and no duplicate pilot sends",
+      "template_ids": [
+        "E04"
+      ],
+      "status": "deployed_pending_live_verification",
+      "details": "E04 standard on verified personal no quote; actual reasons when supplied, factual result if absent. Targeted check after referral; no subjective gates. First genuine delivery pending."
+    },
+    {
+      "batch_id": "B03",
+      "order": 3,
+      "name": "Build missing information, bank connection, offer-ready and verified status",
+      "template_ids": [
+        "E01",
+        "E02",
+        "P04",
+        "E03"
+      ],
+      "status": "native_templates_saved_pending_review",
+      "details": "E01/E02/E03 native Resend drafts and P04 HubSpot manual template saved. Four of five HubSpot slots used; no new sender activation."
+    },
+    {
+      "batch_id": "B04",
+      "order": 4,
+      "name": "Revise new member welcome and group approval in existing Wix automations",
+      "template_ids": [
+        "W01",
+        "W03"
+      ],
+      "status": "pending",
+      "details": "Replace old branding and links; avoid redundant greetings."
+    },
+    {
+      "batch_id": "B05",
+      "order": 5,
+      "name": "Partner access and acknowledgment, then personal strategy introduction",
+      "template_ids": [
+        "R02",
+        "R03",
+        "R04",
+        "P05"
+      ],
+      "status": "pending",
+      "details": "Distinguish agent/partner and verify access before sending."
+    },
+    {
+      "batch_id": "B06",
+      "order": 6,
+      "name": "Separate consent-based marketing segments and editorial newsletters",
+      "template_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "status": "pending",
+      "details": "Keep distinct from transactional or personal applicant follow-up; verify segment consent."
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "R01",
+      "name": "Funding request acknowledged",
+      "slug": "r01-funding-request-acknowledgment",
+      "version": "1.0",
+      "category": "receipt",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "active",
+      "status_detail": "published / live",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "3b3d238b-9c90-47a7-96a1-bd27a9920bb7",
+      "platform_url": "https://resend.com/templates/3b3d238b-9c90-47a7-96a1-bd27a9920bb7/editor",
+      "access_links": [
+        {
+          "label": "Edit R01",
+          "url": "https://resend.com/templates/3b3d238b-9c90-47a7-96a1-bd27a9920bb7/editor",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.8",
+          "label": "Applicant communications"
+        },
+        {
+          "path": "FUNDING_RECEIPT.md",
+          "url": "https://github.com/JFeimster/moonshine-capital-portal/blob/97681a7d6431d105b33ed10cdb36cfe215d5ec0b/docs/FUNDING_RECEIPT.md",
+          "role": "implementation_reference",
+          "revision": "97681a7d6431d105b33ed10cdb36cfe215d5ec0b",
+          "label": "implementation"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "funding-desk-text",
+      "subject": "We received your funding request",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "3b3d238b-9c90-47a7-96a1-bd27a9920bb7",
+        "url": "https://resend.com/templates/3b3d238b-9c90-47a7-96a1-bd27a9920bb7/editor"
+      },
+      "variables": [],
+      "trigger": {
+        "event": "funding.application.received",
+        "source": "signed Tally webhook (w4R2Ad)",
+        "identity_key": "tally_submission_id",
+        "required_evidence": "Completed new submission; affirmative contact and privacy consent; canonical persistence; live receipt cutoff",
+        "contract_status": "verified_implementation",
+        "description": "Applicant · completed Tally submission",
+        "execution_owner": "moonshine-capital-portal",
+        "monitor_role": "Verify and reconcile; never create duplicate applicant sends"
+      },
+      "timing": {
+        "description": "Immediately",
+        "delay_minutes": 0,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "funding.application.received"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Completed new submission; affirmative contact and privacy consent; canonical persistence; live receipt cutoff"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "receipt_already_sent",
+        "historical_submission",
+        "consent_missing"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": 1,
+      "next_template_ids": [
+        "P01"
+      ],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "domain_tracking_verified_2026-12-30; message-level evidence pending"
+      },
+      "idempotency_key": "funding-receipt/live/w4R2Ad/{submission_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": "2026-12-30",
+      "review_status": "approved",
+      "last_verified_at": "2026-12-30",
+      "notes": "Confirm the request actually arrived; deduplicate by application ID.",
+      "monitor_url": null,
+      "media_assets": [
+        {
+          "kind": "gif",
+          "purpose": "anti-bureaucracy humor",
+          "url": "https://media.giphy.com/media/l2SpMDbxk09bYpGPC/giphy.gif",
+          "display_width_px": 440,
+          "responsive": true
+        }
+      ]
+    },
+    {
+      "template_id": "P01",
+      "name": "Founder introduction",
+      "slug": "p01-founder-introduction",
+      "version": "1.0",
+      "category": "personal",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "published",
+      "status_detail": "Published, production cutover active 08:15 ET Dec 30; legacy HubSpot automatic dispatch retired; first actual send pending",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "691e5e2e-b7f8-4218-ba51-0a0156b33857",
+      "platform_url": "https://resend.com/templates/691e5e2e-b7f8-4218-ba51-0a0156b33857/editor",
+      "access_links": [
+        {
+          "label": "Resend P01",
+          "url": "https://resend.com/templates/691e5e2e-b7f8-4218-ba51-0a0156b33857/editor",
+          "kind": "existing_record_or_editor"
+        },
+        {
+          "label": "HubSpot P01",
+          "url": "https://app.hubspot.com/templates/6891090/edit/138440091",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.8",
+          "label": "Applicant communications"
+        },
+        {
+          "path": "FUNDING_FOUNDER_INTRO.md",
+          "url": "https://github.com/JFeimster/moonshine-capital-portal/blob/f71d7c00ac86ac8d45c81ceb4e70d70a25b8496d/docs/FUNDING_FOUNDER_INTRO.md",
+          "role": "implementation_reference",
+          "revision": "f71d7c00ac86ac8d45c81ceb4e70d70a25b8496d",
+          "label": "implementation"
+        }
+      ],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": "jason@distilledfunding.com",
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "[First name], what's the bigger plan?",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "691e5e2e-b7f8-4218-ba51-0a0156b33857",
+        "url": "https://resend.com/templates/691e5e2e-b7f8-4218-ba51-0a0156b33857/editor",
+        "verified_layout": "Native HTML with 16px paragraph spacing and founder banner."
+      },
+      "variables": [
+        {
+          "key": "APPLICANT_FIRST_NAME",
+          "type": "string",
+          "required": true,
+          "fallback": "there",
+          "source": "Verified Tally applicant first name",
+          "binding": "native_template_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.application.received",
+        "source": "signed Portal intake + PCC preflight + Resend scheduled email",
+        "identity_key": "tally_submission_id",
+        "required_evidence": "R01 accepted, canonical lead matched, verified timezone, prior-outreach preflight passed; production cutover 2026-12-30T13:15:00Z",
+        "contract_status": "verified_implementation",
+        "description": "Applicant · new completed Tally request after R01",
+        "execution_owner": "moonshine-capital-portal",
+        "monitor_role": "Verify and reconcile; never create duplicate applicant sends"
+      },
+      "timing": {
+        "description": "R01 +33m; 7 AM–9 PM local, 8:27 PM cutoff; overnight 7:35 AM",
+        "delay_minutes": 33,
+        "local_window_start": "07:00",
+        "local_window_end": "21:00",
+        "submission_cutoff": "20:27",
+        "overnight_send_time": "07:35",
+        "timezone_rule": "recipient_local_from_zip",
+        "days": [
+          "MO",
+          "TU",
+          "WE",
+          "TH",
+          "FR",
+          "SA",
+          "SU"
+        ],
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "R01_immediate_receipt_original_submission_timestamp"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "R01 accepted, canonical lead matched, verified timezone, prior-outreach preflight passed; production cutover 2026-12-30T13:15:00Z"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "introduction_already_sent",
+        "applicant_replied",
+        "meaningful_funding_update",
+        "appointment_booked",
+        "opt_out",
+        "pause",
+        "duplicate_application_dispatch"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": 2,
+      "next_template_ids": [
+        "P02",
+        "P04",
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "cta_links": [
+        {
+          "label": "Founder signature website",
+          "url": "https://www.distilledfunding.com/",
+          "kind": "website",
+          "affiliate_attribution": null,
+          "verified_at": "2026-12-30",
+          "requires_runtime_resolution": false
+        }
+      ],
+      "crm_logging": {
+        "enabled": true,
+        "method": "hubspot_bcc_logging",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": "first_real_send_pending",
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "domain_tracking_verified_2026-12-30; message-level evidence pending"
+      },
+      "idempotency_key": "funding-p01/w4R2Ad/{submission_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "template_spacing_verified_2026-12-30"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": "2026-12-30",
+      "review_status": "approved",
+      "last_verified_at": "2026-12-30",
+      "notes": "Skip prior introduction/reply/meaningful update; founder voice, actual name, no manufactured research.",
+      "platform_variants": [
+        {
+          "platform": "resend",
+          "mode": "automatic",
+          "template_id": "691e5e2e-b7f8-4218-ba51-0a0156b33857",
+          "url": "https://resend.com/templates/691e5e2e-b7f8-4218-ba51-0a0156b33857/editor",
+          "cutover_at": "2026-12-30T13:15:00Z",
+          "dispatch_state": "deployed_cutover_scheduled",
+          "sender": "jason@distilledfunding.com"
+        },
+        {
+          "platform": "hubspot",
+          "mode": "manual",
+          "template_id": "138440091",
+          "url": "https://app.hubspot.com/templates/6891090/edit/138440091",
+          "dispatch_state": "manual_template_retained; legacy automatic dispatch retires at cutover"
+        }
+      ],
+      "monitor_url": null,
+      "media_assets": [
+        {
+          "kind": "signature_banner",
+          "purpose": "Founder signature",
+          "url": "https://6891090.fs1.hubspotusercontent-na1.net/hubfs/6891090/Moonshine%20Capital/Email%20Brand%20Assets/moonshine-founder-signature-v9-website-highlight-email.jpg",
+          "display_width_px": 600,
+          "responsive": true
+        }
+      ]
+    },
+    {
+      "template_id": "P02",
+      "name": "Funding request follow-up",
+      "slug": "p02-funding-request-follow-up",
+      "version": "1.0",
+      "category": "personal",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "published",
+      "status_detail": "Saved in HubSpot; conditional operator tasks",
+      "platform": "hubspot",
+      "send_mode": "manual",
+      "platform_template_id": "138440012",
+      "platform_url": "https://app.hubspot.com/templates/6891090/edit/138440012",
+      "access_links": [
+        {
+          "label": "Edit P02",
+          "url": "https://app.hubspot.com/templates/6891090/edit/138440012",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.8",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "Let's figure out your next move",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "hubspot",
+        "template_id": "138440012",
+        "url": "https://app.hubspot.com/templates/6891090/edit/138440012"
+      },
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.followup.due",
+        "source": "HubSpot CRM task / operator",
+        "identity_key": "request_id",
+        "required_evidence": "Prior meaningful outreach actually sent; no response or active progress",
+        "contract_status": "existing_or_manual",
+        "description": "Applicant · unanswered meaningful outreach"
+      },
+      "timing": {
+        "description": "Next morning 7:35 AM local",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": "07:35",
+        "timezone_rule": "recipient_local",
+        "days": null,
+        "delay_min_days": 1,
+        "delay_max_days": 1,
+        "anchor_event": "latest_meaningful_personal_outreach"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Prior meaningful outreach actually sent; no response or active progress"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "applicant_replied",
+        "meaningful_case_progress",
+        "appointment_booked",
+        "opt_out",
+        "pause"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": 3,
+      "next_template_ids": [
+        "P03"
+      ],
+      "cta_links": [
+        {
+          "label": "Grab a time on my calendar",
+          "url": "https://www.distilledfunding.com/booking-calendar/application-status-next-steps",
+          "kind": "booking",
+          "affiliate_attribution": null,
+          "verified_at": "2026-12-30",
+          "requires_runtime_resolution": false
+        },
+        {
+          "label": "Guide to business funding options",
+          "url": "https://www.distilledfunding.com/post/business-funding-options-2026",
+          "kind": "resource",
+          "affiliate_attribution": null,
+          "verified_at": "2026-12-30",
+          "requires_runtime_resolution": false
+        }
+      ],
+      "crm_logging": {
+        "enabled": true,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": "native_association_operator_verified",
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Account feature dependent; verify each send; one-to-one click tracking is not guaranteed on current plan."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "template_spacing_verified_2026-12-30"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": "2026-12-30",
+      "review_status": "approved",
+      "last_verified_at": "2026-12-30",
+      "notes": "Captioned PIVOT GIF; booking/calendar or funding options resource; stop on reply, progress, appointment or pause.",
+      "media_assets": [
+        {
+          "kind": "gif",
+          "purpose": "captioned PIVOT",
+          "url": "https://media.giphy.com/media/oCjCwnuLpiWbfMb1UA/giphy-downsized.gif",
+          "source_url": "https://giphy.com/gifs/HBOMax-lol-friends-ill-be-there-for-you-oCjCwnuLpiWbfMb1UA",
+          "display_width_px": 440,
+          "responsive": true
+        }
+      ]
+    },
+    {
+      "template_id": "P03",
+      "name": "Should I close your funding file?",
+      "slug": "p03-should-i-close-your-funding-file",
+      "version": "1.0",
+      "category": "personal",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "published",
+      "status_detail": "Saved in HubSpot; conditional operator tasks",
+      "platform": "hubspot",
+      "send_mode": "manual",
+      "platform_template_id": "138436768",
+      "platform_url": "https://app.hubspot.com/templates/6891090/edit/138436768",
+      "access_links": [
+        {
+          "label": "Edit P03",
+          "url": "https://app.hubspot.com/templates/6891090/edit/138436768",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.8",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "Should I close your funding file?",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "hubspot",
+        "template_id": "138436768",
+        "url": "https://app.hubspot.com/templates/6891090/edit/138436768"
+      },
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.final_followup.due",
+        "source": "HubSpot CRM task / operator",
+        "identity_key": "request_id",
+        "required_evidence": "No reply or progress after check-in",
+        "contract_status": "existing_or_manual",
+        "description": "Applicant · no reply/progress after check-in"
+      },
+      "timing": {
+        "description": "Day 5–7; conditional",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": "07:35",
+        "timezone_rule": "recipient_local",
+        "days": null,
+        "delay_min_days": 5,
+        "delay_max_days": 7,
+        "anchor_event": "meaningful_outreach"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "No reply or progress after check-in"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "applicant_replied",
+        "meaningful_case_progress",
+        "appointment_booked",
+        "opt_out",
+        "pause",
+        "file_closed"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": 4,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": true,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": "native_association_operator_verified",
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Account feature dependent; verify each send; one-to-one click tracking is not guaranteed on current plan."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "template_spacing_verified_2026-12-30"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": "2026-12-30",
+      "review_status": "approved",
+      "last_verified_at": "2026-12-30",
+      "notes": "Final opt-in-to-continue message; italicized dragon response; no artificial pressure.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E01",
+      "name": "Missing information / documents",
+      "slug": "e01-missing-information-documents",
+      "version": "1.0",
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "native_draft",
+      "status_detail": "Native Resend draft saved; awaiting copy approval and event integration",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "85973454-ea33-452b-bc51-bd9292742943",
+      "platform_url": "https://resend.com/templates/85973454-ea33-452b-bc51-bd9292742943/editor",
+      "access_links": [
+        {
+          "label": "Edit E01",
+          "url": "https://resend.com/templates/85973454-ea33-452b-bc51-bd9292742943/editor",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.13",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com",
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "The Funding Desk",
+      "reply_to": "jason@distilledfunding.com",
+      "signature_id": null,
+      "subject": "One thing before we take the next step",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "85973454-ea33-452b-bc51-bd9292742943",
+        "url": "https://resend.com/templates/85973454-ea33-452b-bc51-bd9292742943/editor"
+      },
+      "variables": [
+        {
+          "key": "APPLICANT_FIRST_NAME",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Exact matched applicant first name",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "MISSING_ITEMS",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Confirmed outstanding item(s)",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "NEXT_STEP",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified instructions",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "ACTION_LABEL",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Short action link label",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "ACTION_URL",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified case-specific secure destination or mailto for nonsensitive reply",
+          "binding": "native_template_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.missing_information.verified",
+        "source": "CRM/provider status",
+        "identity_key": "request_id + missing_item_id",
+        "required_evidence": "Exact outstanding item confirmed",
+        "contract_status": "native_template_saved_event_source_not_connected",
+        "description": "Applicant · exact missing information identified"
+      },
+      "timing": {
+        "description": "On verified need",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Exact outstanding item confirmed"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "missing_item_received",
+        "request_withdrawn"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Approved secure upload",
+          "url": null,
+          "kind": "secure_upload",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E01/{request_id + missing_item_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "Native rendered preview inspected; 16px prose margins; verify actual runtime link rendering before activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_review",
+      "last_verified_at": "2026-12-30",
+      "notes": "Send only when the specific requested item is confirmed outstanding on the exact case. Fill MISSING_ITEMS and NEXT_STEP with facts; ACTION_LABEL and ACTION_URL can be a nonsensitive mailto reply or the current case-specific secure document destination. One message per outstanding item set; stop when fulfilled.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E02",
+      "name": "Bank connection pending",
+      "slug": "e02-bank-connection-pending",
+      "version": "1.0",
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "native_draft",
+      "status_detail": "Native Resend draft saved; awaiting copy approval and event integration",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
+      "platform_url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
+      "access_links": [
+        {
+          "label": "Edit E02",
+          "url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.13",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "The Funding Desk",
+      "reply_to": "jason@distilledfunding.com",
+      "signature_id": null,
+      "subject": "Your funding request: one more step",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
+        "url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor"
+      },
+      "variables": [
+        {
+          "key": "APPLICANT_FIRST_NAME",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Exact matched applicant first name",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "SECURE_CONNECTION_URL",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified exact applicant-specific current secure connection URL",
+          "binding": "native_template_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.bank_connection.pending",
+        "source": "Provider case status",
+        "identity_key": "request_id + connection_step",
+        "required_evidence": "Verified unfinished connection",
+        "contract_status": "native_template_saved_event_source_not_connected",
+        "description": "Applicant · live provider status confirms bank connection unfinished"
+      },
+      "timing": {
+        "description": "On verified stall; one reminder after 24–48h if still pending",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Verified unfinished connection"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "bank_connection_complete",
+        "provider_status_changed"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Complete bank connection",
+          "url": null,
+          "kind": "secure_connection",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E02/{request_id + connection_step}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "Native rendered preview inspected; 16px prose margins; verify actual runtime link rendering before activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_review",
+      "last_verified_at": "2026-12-30",
+      "notes": "Verified provider pending bank connection and current exact applicant-specific secure connection URL. One follow-up on verified stall and at most one reminder after 24–48 hours if still pending. No generic affiliate link substitution; validate real secure link behavior before automation.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E03",
+      "name": "Under review / status update",
+      "slug": "e03-under-review-status-update",
+      "version": "1.0",
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P1",
+      "status": "native_draft",
+      "status_detail": "Native Resend draft saved; awaiting copy approval and event integration",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "0456c7e3-1790-4f21-8776-f35b28159851",
+      "platform_url": "https://resend.com/templates/0456c7e3-1790-4f21-8776-f35b28159851/editor",
+      "access_links": [
+        {
+          "label": "Edit E03",
+          "url": "https://resend.com/templates/0456c7e3-1790-4f21-8776-f35b28159851/editor",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.13",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "The Funding Desk",
+      "reply_to": "jason@distilledfunding.com",
+      "signature_id": null,
+      "subject": "Where things stand with your funding request",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "0456c7e3-1790-4f21-8776-f35b28159851",
+        "url": "https://resend.com/templates/0456c7e3-1790-4f21-8776-f35b28159851/editor"
+      },
+      "variables": [
+        {
+          "key": "APPLICANT_FIRST_NAME",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Exact matched applicant first name",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "STATUS_SUMMARY",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Exact verified case status",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "NEXT_STEP",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified next action or factual no action required",
+          "binding": "native_template_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.status.changed",
+        "source": "CRM/provider verified case event",
+        "identity_key": "request_id + event_id",
+        "required_evidence": "Verified material status change or agreed update due; other event templates own specific milestones",
+        "contract_status": "native_template_saved_event_source_not_connected",
+        "description": "Applicant · verified status or agreed update overdue"
+      },
+      "timing": {
+        "description": "On actual change, or meaningful waiting milestone",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Material status changed or agreed update owed"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "event_superseded"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E03/{request_id + event_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "Native rendered preview inspected; 16px prose margins; verify actual runtime link rendering before activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_review",
+      "last_verified_at": "2026-12-30",
+      "notes": "Verified material milestone/change or promised status update due. STATUS_SUMMARY states the actual status; NEXT_STEP is the actual next action or no action required when true. E01/E02/P04/E04 own their specific events. One notification per exact event.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E04",
+      "name": "Personal quote unavailable → business options",
+      "slug": "e04-personal-funding-update-business-options",
+      "version": "1.0",
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "published",
+      "status_detail": "Published; factual result summary uses actual reasons when supplied; no reason required; confirmed-referral case check; first genuine delivery pending",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": "1d4b28ce-f006-431a-9d73-0456152d55d4",
+      "platform_url": "https://resend.com/templates/1d4b28ce-f006-431a-9d73-0456152d55d4/editor",
+      "access_links": [
+        {
+          "label": "Edit E04",
+          "url": "https://resend.com/templates/1d4b28ce-f006-431a-9d73-0456152d55d4/editor",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.12",
+          "label": "Applicant communications"
+        },
+        {
+          "path": "docs/FUNDING_E04_PROVIDER_RESPONSE.md",
+          "url": "https://github.com/JFeimster/moonshine-capital-portal/blob/175ff56aae4a39e328ffd1985d37be2afedc603b/docs/FUNDING_E04_PROVIDER_RESPONSE.md",
+          "role": "implementation_reference",
+          "revision": "175ff56aae4a39e328ffd1985d37be2afedc603b",
+          "label": "Production provider-response implementation"
+        },
+        {
+          "path": "api/funding-e04-gate.js",
+          "url": "https://github.com/JFeimster/partner-command-center/blob/b2fc52028efa23d2bf2a326f0c8711d88d9794d0/api/funding-e04-gate.js",
+          "role": "implementation_reference",
+          "revision": "b2fc52028efa23d2bf2a326f0c8711d88d9794d0",
+          "label": "Exact referral/consent and durable duplicate gate"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com",
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "The Funding Desk",
+      "reply_to": "jason@distilledfunding.com",
+      "signature_id": null,
+      "subject": "An update on your funding request",
+      "preview_text": "Let's see what the business itself can support.",
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "resend",
+        "template_id": "1d4b28ce-f006-431a-9d73-0456152d55d4",
+        "url": "https://resend.com/templates/1d4b28ce-f006-431a-9d73-0456152d55d4/editor"
+      },
+      "variables": [
+        {
+          "key": "APPLICANT_FIRST_NAME",
+          "type": "string",
+          "required": true,
+          "fallback": "there",
+          "source": "Matched applicant first name",
+          "binding": "native_template_variable"
+        },
+        {
+          "key": "RESULT_SUMMARY",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified provider score if furnished and stated factual reasons if furnished. If no reasons, factual no-quote statement without invented explanation.",
+          "binding": "native_template_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.personal_quote.unavailable",
+        "source": "Confirmed exact TFG submission; one-time targeted quote check ~2h later; reschedule only still-pending cases",
+        "identity_key": "canonical Tally request ID + exact provider referral ID",
+        "required_evidence": "Verified submitted referral and exact applicant/request; confirmed personal no quote; verified consent; actual score/reasons if furnished (not required); no exact duplicate/withdrawal/opt-out",
+        "contract_status": "production_case_specific_first_genuine_delivery_pending",
+        "description": "Verified personal no-quote triggers E04. Purpose/business details are information the email asks for, never a gate."
+      },
+      "timing": {
+        "description": "~2 hours after confirmed referral; recheck only pending cases in provider working hours; send after verified outcome",
+        "delay_minutes": 120,
+        "local_window_start": "07:30",
+        "local_window_end": "20:27",
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": "Exact applicant Tally address / postal timezone; after hours wait",
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "confirmed_provider_referral"
+      },
+      "eligibility": [
+        "confirmed_provider_referral",
+        "recipient_identity_verified",
+        "verified_personal_no_quote",
+        "contact_consent_recorded"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "result_superseded",
+        "pilot_already_contacted",
+        "application_identity_unverified",
+        "no_confirmed_provider_referral"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Give this funding option a look",
+          "url": "https://bankbreezy.com/funding/jason",
+          "kind": "affiliate",
+          "affiliate_attribution": {
+            "agent_id": "102585504",
+            "owner": "Jason Feimster"
+          },
+          "verified_at": "2026-12-30",
+          "requires_runtime_resolution": false
+        }
+      ],
+      "crm_logging": {
+        "enabled": true,
+        "method": "Resend BCC to existing HubSpot account; exact canonical request and contact preflight",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": "Configured; first genuine delivery/logging pending",
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Resend branded domain open/click tracking verified; first genuine E04 recipient delivery pending."
+      },
+      "idempotency_key": "funding-e04/<provider_referral_id>; durable unique claim by referral and canonical request",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "Native published visual preview verified spacing and affiliate link; verify delivered rendering on first genuine outcome."
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": "2026-12-30",
+      "review_status": "approved",
+      "last_verified_at": "2026-12-30",
+      "notes": "Verified personal no quote triggers E04 regardless of purpose or prior correspondence. Factual findings when supplied; no invented reasons if absent. Verified recipient and permission, explicit opt-out or withdrawal/cancellation, exact result already communicated only. Generic closed/funded labels are not exceptions. Positive quote follows P04; no idle checks.",
+      "media_assets": []
+    },
+    {
+      "template_id": "P04",
+      "name": "Funding options ready / let's talk terms",
+      "slug": "p04-funding-options-ready-let-s-talk-terms",
+      "version": "1.0",
+      "category": "personal",
+      "audience": "funding_applicant",
+      "priority": "P0",
+      "status": "native_template_saved",
+      "status_detail": "Saved manual HubSpot template, two required placeholders, default signature",
+      "platform": "hubspot",
+      "send_mode": "manual",
+      "platform_template_id": "138457600",
+      "platform_url": "https://app.hubspot.com/templates/6891090/edit/138457600",
+      "access_links": [
+        {
+          "label": "Edit P04",
+          "url": "https://app.hubspot.com/templates/6891090/edit/138457600",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "funding-applicant-communications.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": "v1.13",
+          "label": "Applicant communications"
+        }
+      ],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "Good news on your funding request",
+      "preview_text": null,
+      "body_format": "html",
+      "body_source": {
+        "type": "native_template",
+        "platform": "hubspot",
+        "template_id": "138457600",
+        "url": "https://app.hubspot.com/templates/6891090/edit/138457600"
+      },
+      "variables": [
+        {
+          "key": "contact.firstname",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "HubSpot contact first name",
+          "binding": "native_contact_token"
+        },
+        {
+          "key": "offer_summary",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified preliminary amounts/type/terms",
+          "binding": "native_required_placeholder"
+        },
+        {
+          "key": "appointment_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Direct relevant processor appointment hyperlink",
+          "binding": "native_required_placeholder"
+        }
+      ],
+      "trigger": {
+        "event": "funding.offer.available",
+        "source": "Verified provider result + Jason review",
+        "identity_key": "request_id + offer_reference",
+        "required_evidence": "Verified preliminary offer/options; approved personal copy",
+        "contract_status": "manual_template_saved",
+        "description": "Applicant · real preliminary offer or options confirmed"
+      },
+      "timing": {
+        "description": "Same day, recipient-local",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Verified preliminary offer/options; approved personal copy"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "offer_superseded",
+        "exact_quote_already_communicated"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Book an appointment to review terms",
+          "url": null,
+          "kind": "booking",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "P04/{request_id + offer_reference}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "Native composer inspected; blank paragraphs render at 24px; default signature; verified required offer/link placeholders"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_review",
+      "last_verified_at": "2026-12-30",
+      "notes": "Verified positive preliminary quote; native placeholders require actual amounts, type and confirmed terms, plus direct applicable processing-team appointment hyperlink (label: Schedule a time to discuss your options). Manual tracked one-to-one from jason@, on verified result. No provider names or final-approval claim; stop if exact result was already communicated or superseded.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E05",
+      "name": "Application or documents received",
+      "slug": "e05-application-or-documents-received",
+      "version": null,
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "received_item",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified receipt item",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "remaining_action",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified next step",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.documents.received",
+        "source": "Verified source/provider case event",
+        "identity_key": "request_id + receipt_event_id",
+        "required_evidence": "Actual information/document receipt",
+        "contract_status": "proposed",
+        "description": "Applicant · provider confirms completion or specific requested docs received"
+      },
+      "timing": {
+        "description": "On confirmed receipt",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Actual information/document receipt"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "receipt_already_acknowledged"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E05/{request_id + receipt_event_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Confirm the actual item received and remaining step; skip duplicates, no blanket approval.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E06",
+      "name": "Funding completed / welcome to next chapter",
+      "slug": "e06-funding-completed-welcome-to-next-chapter",
+      "version": null,
+      "category": "case_event",
+      "audience": "funding_client",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com",
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "funding_completion_summary",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Confirmed funding/disbursement evidence",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.disbursement.confirmed",
+        "source": "Provider ledger or confirmed disbursement",
+        "identity_key": "request_id + event_id",
+        "required_evidence": "Actual funding completion",
+        "contract_status": "proposed",
+        "description": "Applicant · funded principal/disbursement actually confirmed"
+      },
+      "timing": {
+        "description": "Within one business day",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Actual funding completion"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "completion_already_acknowledged",
+        "disbursement_not_confirmed"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E06/{request_id + event_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Celebrate the verified outcome; useful next step, no premature claim.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E07",
+      "name": "Incomplete application recovery",
+      "slug": "e07-incomplete-application-recovery",
+      "version": null,
+      "category": "case_event",
+      "audience": "funding_applicant",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resume_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Actual authorized resume link",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.application.incomplete",
+        "source": "Verified form/provider progress",
+        "identity_key": "request_id",
+        "required_evidence": "Incomplete request, permission, valid resume link",
+        "contract_status": "proposed",
+        "description": "Applicant · started but not completed; usable contact permission and reliable resume path"
+      },
+      "timing": {
+        "description": "24h after verified stall",
+        "delay_minutes": 1440,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "verified_application_stall"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Incomplete request, permission, valid resume link"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "application_completed",
+        "withdrawn",
+        "resume_link_invalid"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Resume application",
+          "url": null,
+          "kind": "resume_application",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E07/{request_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Continue the actual application; suppress all completed/withdrawn cases.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E08",
+      "name": "Renewal / additional capital check",
+      "slug": "e08-renewal-additional-capital-check",
+      "version": null,
+      "category": "case_event",
+      "audience": "funding_client",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "applicant_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified applicant first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "renewal_window",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified provider renewal date or requested follow-up",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "funding.renewal.due",
+        "source": "CRM/provider renewal date",
+        "identity_key": "deal_id + renewal_window",
+        "required_evidence": "Actual renewal timing or applicant request",
+        "contract_status": "proposed",
+        "description": "Existing funded client · verified renewal date or request"
+      },
+      "timing": {
+        "description": "At suitable renewal window",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Actual renewal timing or applicant request"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "renewal_completed",
+        "client_declined"
+      ],
+      "sequence_id": "funding_applicant_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E08/{deal_id + renewal_window}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Ask whether timing and cash flow make new capital useful; no presumption of eligibility.",
+      "media_assets": []
+    },
+    {
+      "template_id": "R02",
+      "name": "Partner application acknowledgment",
+      "slug": "r02-partner-application-acknowledgment",
+      "version": null,
+      "category": "partner",
+      "audience": "referral_partner",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "partner_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Completed partner application name",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.application.received",
+        "source": "Completed Tally partner application (mOe658)",
+        "identity_key": "tally_submission_id",
+        "required_evidence": "Completed new partner application",
+        "contract_status": "proposed",
+        "description": "Referral partner · completed Tally partner application"
+      },
+      "timing": {
+        "description": "Immediately",
+        "delay_minutes": 0,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "partner.application.received"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Completed new partner application"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [
+        "P05",
+        "R03"
+      ],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "R02/{tally_submission_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Confirm receipt and describe real next step; don't claim acceptance or assign portal access.",
+      "media_assets": []
+    },
+    {
+      "template_id": "R03",
+      "name": "Partner access & referral link ready",
+      "slug": "r03-partner-access-referral-link-ready",
+      "version": null,
+      "category": "partner",
+      "audience": "referral_partner",
+      "priority": "P0",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "partner_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Approved partner first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "personal_referral_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Exact verified unique partner link",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "portal_access_link",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified access URL",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resource_link",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Approved PCC resources",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.access.activated",
+        "source": "PCC verified access and referral identity",
+        "identity_key": "partner_id + activation_id",
+        "required_evidence": "Confirmed account/access and unique referral link",
+        "contract_status": "proposed",
+        "description": "Approved partner · verified PCC account/unique referral link"
+      },
+      "timing": {
+        "description": "On activation",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Confirmed account/access and unique referral link"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "access_not_verified",
+        "activation_already_acknowledged"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [
+        "E09",
+        "E10",
+        "E11"
+      ],
+      "cta_links": [
+        {
+          "label": "Partner resources",
+          "url": "https://partner-command-center-rho.vercel.app/resources",
+          "kind": "partner_resource",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": false
+        },
+        {
+          "label": "Your referral link",
+          "url": null,
+          "kind": "affiliate",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        },
+        {
+          "label": "Authorized partner dashboard",
+          "url": null,
+          "kind": "secure_access",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "R03/{partner_id + activation_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "PCC resources and personal referral link; dashboard only when access confirmed.",
+      "media_assets": []
+    },
+    {
+      "template_id": "P05",
+      "name": "Partner / broker introduction & strategy call",
+      "slug": "p05-partner-broker-introduction-strategy-call",
+      "version": null,
+      "category": "partner",
+      "audience": "referral_partner",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed · final spare slot",
+      "platform": "hubspot",
+      "send_mode": "manual",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/templates/6891090/",
+      "access_links": [
+        {
+          "label": "Add in HubSpot",
+          "url": "https://app.hubspot.com/templates/6891090/",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "partner_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified partner name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "strategy_call_url",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified booking path",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.introduction.due",
+        "source": "HubSpot verified partner contact",
+        "identity_key": "partner_id",
+        "required_evidence": "Qualified/new partner and personal contact permission",
+        "contract_status": "proposed",
+        "description": "Qualified or new referral partner · personal relationship"
+      },
+      "timing": {
+        "description": "Same/next day",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Qualified/new partner and personal contact permission"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Strategy call",
+          "url": null,
+          "kind": "booking",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Identify their audience and what they need; appropriate booking CTA.",
+      "media_assets": []
+    },
+    {
+      "template_id": "R04",
+      "name": "Funding-agent onboarding",
+      "slug": "r04-funding-agent-onboarding",
+      "version": null,
+      "category": "partner",
+      "audience": "funding_agent",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "agent_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Verified agent name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "onboarding_url",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Confirmed onboarding step",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "agent.onboarding.activated",
+        "source": "Verified funding-agent application/activation (rjM6do)",
+        "identity_key": "agent_id + activation_id",
+        "required_evidence": "Verified agent activation; actual next onboarding step",
+        "contract_status": "proposed",
+        "description": "New funding agent · approved or registered with verified access"
+      },
+      "timing": {
+        "description": "On confirmed activation",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Verified agent activation; actual next onboarding step"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [
+        "E12"
+      ],
+      "cta_links": [
+        {
+          "label": "Start onboarding",
+          "url": null,
+          "kind": "onboarding",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "R04/{agent_id + activation_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Welcome; certification, onboarding resources, first step; differentiate partner from agent.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E09",
+      "name": "Referral received / thank you",
+      "slug": "e09-referral-received-thank-you",
+      "version": null,
+      "category": "partner",
+      "audience": "referral_partner",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "partner_first_name",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified referring partner name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "referral_reference",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Authorized referral reference",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.referral.received",
+        "source": "Canonical verified referred application",
+        "identity_key": "referral_id",
+        "required_evidence": "Confirmed referral and authorized partner",
+        "contract_status": "proposed",
+        "description": "Partner · verified referred application received"
+      },
+      "timing": {
+        "description": "Immediately",
+        "delay_minutes": 0,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": "partner.referral.received"
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Confirmed referral and authorized partner"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "partner_not_authorized",
+        "referral_already_acknowledged"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E09/{referral_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Acknowledge referral, reference and next step; restrict borrower details to authorized partner.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E10",
+      "name": "Partner referral progress / action needed",
+      "slug": "e10-partner-referral-progress-action-needed",
+      "version": null,
+      "category": "partner",
+      "audience": "referral_partner",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "referral_reference",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Authorized referral reference",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "status_summary",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified status and authorized visibility",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "next_action",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified partner action",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.referral.status.changed",
+        "source": "Material authorized referral status event",
+        "identity_key": "referral_id + event_id",
+        "required_evidence": "Confirmed partner-visible status",
+        "contract_status": "proposed",
+        "description": "Partner · material case event and permissioned visibility"
+      },
+      "timing": {
+        "description": "On verified progress",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Confirmed partner-visible status"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "partner_not_authorized",
+        "status_superseded"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E10/{referral_id + event_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Status only for the relevant referral; avoid unnecessary routine notifications.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E11",
+      "name": "Commission earned or paid / renewal milestone",
+      "slug": "e11-commission-earned-or-paid-renewal-milestone",
+      "version": null,
+      "category": "partner",
+      "audience": "partner_or_agent",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "commission_state",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Expected/earned/received/payout-confirmed evidence",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "commission_reference",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Exact provider ledger or payout reference",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "amount",
+          "type": "number",
+          "required": false,
+          "fallback": null,
+          "source": "Verified applicable amount",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified currency",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.commission.milestone",
+        "source": "Verified commission/payout ledger",
+        "identity_key": "commission_reference + event_id",
+        "required_evidence": "Exact provider ledger/settlement evidence; personal vs partner payout distinguished",
+        "contract_status": "proposed",
+        "description": "Partner/agent · verified provider ledger or payout"
+      },
+      "timing": {
+        "description": "On verified event",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Exact provider ledger/settlement evidence; personal vs partner payout distinguished"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "payout_not_verified",
+        "event_already_recorded"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E11/{commission_reference + event_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Differentiate expected, earned and received; don't equate provider payout with partner payout.",
+      "media_assets": []
+    },
+    {
+      "template_id": "E12",
+      "name": "Partner activation stalled / next step",
+      "slug": "e12-partner-activation-stalled-next-step",
+      "version": null,
+      "category": "partner",
+      "audience": "partner_or_agent",
+      "priority": "P2",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "resend",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://resend.com/templates",
+      "access_links": [
+        {
+          "label": "Add in Resend",
+          "url": "https://resend.com/templates",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified partner/agent name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "outstanding_step",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified incomplete onboarding step",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resource_link",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified next-step resource",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "partner.onboarding.stalled",
+        "source": "Verified incomplete onboarding step",
+        "identity_key": "partner_id + step_id",
+        "required_evidence": "Confirmed missing action and permission",
+        "contract_status": "proposed",
+        "description": "Partner or agent · missing onboarding step and permitted contact"
+      },
+      "timing": {
+        "description": "After meaningful confirmed stall",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Confirmed missing action and permission"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "onboarding_completed",
+        "paused"
+      ],
+      "sequence_id": "partner_agent_communications",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Finish onboarding step",
+          "url": null,
+          "kind": "onboarding",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": "proposed_hubspot_reconciliation",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "resend",
+        "webhook_url": null,
+        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+      },
+      "idempotency_key": "E12/{partner_id + step_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Offer relevant help/resource; exit when onboarding complete or paused.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W01",
+      "name": "New site member welcome",
+      "slug": "w01-new-site-member-welcome",
+      "version": "draft",
+      "category": "member",
+      "audience": "wix_member",
+      "priority": "P0",
+      "status": "local_draft",
+      "status_detail": "Existing copy replacement draft",
+      "platform": "wix",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+      "access_links": [
+        {
+          "label": "Wix automations",
+          "url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": "You're in. Now make it count.",
+      "preview_text": "Your Moonshine Capital account is ready.",
+      "body_format": null,
+      "body_source": {
+        "type": "local_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "W01"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Native Wix event member first name",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "wix.member.signup",
+        "source": "Native Wix site member event",
+        "identity_key": "member_id",
+        "required_evidence": "Member signup confirmed",
+        "contract_status": "proposed",
+        "description": "Wix member · signup"
+      },
+      "timing": {
+        "description": "Native event",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Member signup confirmed"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Explore Moonshine Capital",
+          "url": "https://www.distilledfunding.com/",
+          "kind": "website",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": false
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": null,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "wix",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "W01/{member_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_activation_or_review",
+      "last_verified_at": null,
+      "notes": "Replace old “My Site” and 3siholdings branding; point to live Moonshine site.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W02",
+      "name": "Optional mobile app invitation",
+      "slug": "w02-optional-mobile-app-invitation",
+      "version": "draft",
+      "category": "member",
+      "audience": "wix_member",
+      "priority": "P2",
+      "status": "local_draft",
+      "status_detail": "Existing copy replacement draft",
+      "platform": "wix",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+      "access_links": [
+        {
+          "label": "Wix automations",
+          "url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": "Take Moonshine Capital with you",
+      "preview_text": "Your community, conversations and updates on the go.",
+      "body_format": null,
+      "body_source": {
+        "type": "local_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "W02"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Native Wix member first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "mobile_invite_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native Wix-generated invite link",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "wix.member.app_invitation",
+        "source": "Native Wix mobile app invitation",
+        "identity_key": "member_id + invitation_id",
+        "required_evidence": "Eligible not already joined; native invite",
+        "contract_status": "proposed",
+        "description": "Wix member · separate app invitation"
+      },
+      "timing": {
+        "description": "Native event, only not already joined",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Eligible not already joined; native invite"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "member_already_joined_app"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Open the app",
+          "url": null,
+          "kind": "native_wix_invite",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": null,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "wix",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "W02/{member_id + invitation_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_activation_or_review",
+      "last_verified_at": null,
+      "notes": "Native invite link; no duplicate welcome; clearly optional.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W03",
+      "name": "Group membership approved",
+      "slug": "w03-group-membership-approved",
+      "version": "draft",
+      "category": "member",
+      "audience": "wix_group_member",
+      "priority": "P0",
+      "status": "local_draft",
+      "status_detail": "Existing copy replacement draft",
+      "platform": "wix",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+      "access_links": [
+        {
+          "label": "Wix automations",
+          "url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": "You're in: [group name]",
+      "preview_text": "Your group access is ready.",
+      "body_format": null,
+      "body_source": {
+        "type": "local_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "W03"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Native Wix group member first name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "group_name",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Approved group's actual name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "group_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native approved group link",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "wix.group.membership.approved",
+        "source": "Native Wix group membership event",
+        "identity_key": "member_id + group_id",
+        "required_evidence": "Group approval confirmed",
+        "contract_status": "proposed",
+        "description": "Wix group member · access approved"
+      },
+      "timing": {
+        "description": "Native event",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Group approval confirmed"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "membership_not_approved"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Open group",
+          "url": null,
+          "kind": "native_wix_group",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": null,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "wix",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "W03/{member_id + group_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_activation_or_review",
+      "last_verified_at": null,
+      "notes": "Name actual group; relevant resources and native group link.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W04",
+      "name": "Event RSVP confirmation",
+      "slug": "w04-event-rsvp-confirmation",
+      "version": "draft",
+      "category": "member",
+      "audience": "event_attendee",
+      "priority": "P1",
+      "status": "local_draft",
+      "status_detail": "Existing copy replacement draft",
+      "platform": "wix",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+      "access_links": [
+        {
+          "label": "Wix automations",
+          "url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": "You're on the list: [event title]",
+      "preview_text": "Here's what you need for the event.",
+      "body_format": null,
+      "body_source": {
+        "type": "local_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "W04"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Native Wix attendee name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "event_title",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native event name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "event_details",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Actual date/time/timezone/location/joining instructions",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "event_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native event detail link",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "wix.event.rsvp.confirmed",
+        "source": "Native Wix event RSVP",
+        "identity_key": "event_id + attendee_id",
+        "required_evidence": "Confirmed RSVP, not waitlist",
+        "contract_status": "proposed",
+        "description": "Wix event attendee · RSVP confirmed"
+      },
+      "timing": {
+        "description": "Native event",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Confirmed RSVP, not waitlist"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "waitlist",
+        "rsvp_cancelled"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "View event details",
+          "url": null,
+          "kind": "native_wix_event",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": null,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "wix",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "W04/{event_id + attendee_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_activation_or_review",
+      "last_verified_at": null,
+      "notes": "Event details/date/time zone and attendance link; don't duplicate RSVPs.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W05",
+      "name": "Post-consultation next steps",
+      "slug": "w05-post-consultation-next-steps",
+      "version": "draft",
+      "category": "personal",
+      "audience": "consultation_attendee",
+      "priority": "P1",
+      "status": "local_draft",
+      "status_detail": "Local draft",
+      "platform": "hubspot",
+      "send_mode": "manual",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/templates/6891090/",
+      "access_links": [
+        {
+          "label": "HubSpot templates",
+          "url": "https://app.hubspot.com/templates/6891090/",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "[first name], here's our next move",
+      "preview_text": null,
+      "body_format": null,
+      "body_source": {
+        "type": "local_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "W05"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified attendee name",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "agreed_next_step",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Confirmed consultation next action",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resource_link",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Approved applicable resource",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "consultation.completed",
+        "source": "Verified personal consultation and operator review",
+        "identity_key": "booking_id",
+        "required_evidence": "Actual meeting occurred, agreed next actions",
+        "contract_status": "proposed",
+        "description": "Applicant or partner · actual conversation completed"
+      },
+      "timing": {
+        "description": "After verified call/meeting",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Actual meeting occurred, agreed next actions"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "no_show",
+        "actual_next_step_unverified"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_activation_or_review",
+      "last_verified_at": null,
+      "notes": "Summarize agreed next step; do not spend a slot before P04/P05 unless more valuable.",
+      "media_assets": []
+    },
+    {
+      "template_id": "W06",
+      "name": "Booking confirmation, reminder or reschedule",
+      "slug": "w06-booking-confirmation-reminder-or-reschedule",
+      "version": null,
+      "category": "member",
+      "audience": "booking_attendee",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed revision",
+      "platform": "wix",
+      "send_mode": "automatic",
+      "platform_template_id": null,
+      "platform_url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+      "access_links": [
+        {
+          "label": "Wix automations",
+          "url": "https://manage.wix.com/dashboard/cc61a0cb-edcd-43dc-bdda-42c76443dcd6/triggers?referralInfo=sidebar",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "booking_details",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native appointment date/time/time zone",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "manage_booking_link",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Native manage-booking link",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "wix.booking.lifecycle",
+        "source": "Native Wix booking event",
+        "identity_key": "booking_id + event_type",
+        "required_evidence": "Actual appointment confirmation/change/reminder",
+        "contract_status": "proposed",
+        "description": "Wix booking · appointment confirmed/changed"
+      },
+      "timing": {
+        "description": "Native event / existing reminder",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Actual appointment confirmation/change/reminder"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "booking_cancelled_or_superseded"
+      ],
+      "sequence_id": "wix_native_operations",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Manage booking",
+          "url": null,
+          "kind": "native_wix_booking",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": null,
+        "open": null,
+        "click": null,
+        "reply": null,
+        "provider": "wix",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "W06/{booking_id + event_type}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Native manage-booking link; separate confirmations/reminders/cancellations retain actual appointment details.",
+      "media_assets": []
+    },
+    {
+      "template_id": "H01",
+      "name": "Legacy funding assessment received",
+      "slug": "h01-legacy-funding-assessment-received",
+      "version": "1.0",
+      "category": "receipt",
+      "audience": "funding_applicant",
+      "priority": "P1",
+      "status": "local_draft",
+      "status_detail": "Existing active native email; replacement copy draft, sender revision pending",
+      "platform": "hubspot",
+      "send_mode": "automatic",
+      "platform_template_id": "92106195817",
+      "platform_url": "https://app.hubspot.com/email/6891090/details/92106195817/performance?returnPath=%2Fmanage%2Fstate%2Fall",
+      "access_links": [
+        {
+          "label": "Current email",
+          "url": "https://app.hubspot.com/email/6891090/details/92106195817/performance?returnPath=%2Fmanage%2Fstate%2Fall",
+          "kind": "existing_record_or_editor"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [
+        {
+          "path": "email-template-revisions-20261229.md",
+          "url": null,
+          "role": "copy_reference",
+          "revision": null,
+          "label": "Wix and legacy copy"
+        }
+      ],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": "We received your funding request",
+      "preview_text": "Here's what happens next.",
+      "body_format": "html",
+      "body_source": {
+        "type": "local_revised_copy_reference",
+        "path": "email-template-revisions-20261229.md",
+        "section": "H01"
+      },
+      "variables": [
+        {
+          "key": "first_name",
+          "type": "string",
+          "required": false,
+          "fallback": "there",
+          "source": "Native HubSpot contact name",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "hubspot.native_funding_form.submitted",
+        "source": "Existing native HubSpot pre-qualification forms, not Tally",
+        "identity_key": "form_submission_id",
+        "required_evidence": "Native form submission only",
+        "contract_status": "existing_or_manual",
+        "description": "HubSpot native form · submission, not Tally"
+      },
+      "timing": {
+        "description": "Native event",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "confirmed_relevant_transactional_context",
+        "recipient_identity_verified",
+        "Native form submission only"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "tally_submission",
+        "native_ack_already_sent"
+      ],
+      "sequence_id": "hubspot_legacy_native_form",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": "hubspot_one_to_one",
+        "contact_match": "exact_existing_contact_verified_email",
+        "deal_match": "canonical_request_or_existing_deal_id",
+        "owner_id": null,
+        "verification_status": "native_association_operator_verified",
+        "recommended": true
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": "H01/{form_submission_id}",
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "draft_pending_review",
+      "last_verified_at": "2026-12-30",
+      "notes": "Revise obsolete sender of two legacy form automations, keep separate from R01.",
+      "native_status": "Existing legacy native email; replacement copy not applied",
+      "media_assets": []
+    },
+    {
+      "template_id": "M01",
+      "name": "Broker briefing / funding opportunities",
+      "slug": "m01-broker-briefing-funding-opportunities",
+      "version": null,
+      "category": "marketing",
+      "audience": "broker",
+      "priority": "P1",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "hubspot",
+      "send_mode": "marketing",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/email/6891090/manage",
+      "access_links": [
+        {
+          "label": "Create marketing email",
+          "url": "https://app.hubspot.com/email/6891090/manage",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "jason@distilledfunding.com",
+      "sender_options": [
+        "jason@distilledfunding.com",
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Jason Feimster | Moonshine Capital",
+      "reply_to": null,
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "edition_title",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Approved editorial subject",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "selected_opportunities",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified relevant lender/product updates",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "editorial.broker_briefing.approved",
+        "source": "Operator-approved targeted HubSpot campaign",
+        "identity_key": "campaign_id + contact_id",
+        "required_evidence": "Relevant broker segment and separate marketing consent",
+        "contract_status": "proposed",
+        "description": "Opted-in broker segment"
+      },
+      "timing": {
+        "description": "Recurring editorial cadence",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "separate_marketing_consent",
+        "recipient_identity_verified",
+        "Relevant broker segment and separate marketing consent"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "marketing_consent_revoked",
+        "already_sent_edition"
+      ],
+      "sequence_id": "editorial_marketing",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": null,
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Useful lender/product changes, deal rescue and tactics; not generic company announcements.",
+      "media_assets": []
+    },
+    {
+      "template_id": "M02",
+      "name": "Funding education / applicant resources",
+      "slug": "m02-funding-education-applicant-resources",
+      "version": null,
+      "category": "marketing",
+      "audience": "funding_education_subscriber",
+      "priority": "P2",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "hubspot",
+      "send_mode": "marketing",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/email/6891090/manage",
+      "access_links": [
+        {
+          "label": "Create marketing email",
+          "url": "https://app.hubspot.com/email/6891090/manage",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "funding@distilledfunding.com",
+      "sender_options": [
+        "funding@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "resource_title",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Approved relevant published resource",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resource_url",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Verified resource URL",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "editorial.applicant_education.approved",
+        "source": "Operator-approved targeted HubSpot campaign",
+        "identity_key": "campaign_id + contact_id",
+        "required_evidence": "Opted-in funding education audience",
+        "contract_status": "proposed",
+        "description": "Opted-in funding education segment"
+      },
+      "timing": {
+        "description": "Periodic, distinct from case follow-up",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "separate_marketing_consent",
+        "recipient_identity_verified",
+        "Opted-in funding education audience"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "marketing_consent_revoked",
+        "already_sent_edition"
+      ],
+      "sequence_id": "editorial_marketing",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Explore the selected resource",
+          "url": null,
+          "kind": "resource",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": null,
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Direct to relevant resource, guide or video; marketing consent separate from application.",
+      "media_assets": []
+    },
+    {
+      "template_id": "M03",
+      "name": "Partner/agent newsletter and resources",
+      "slug": "m03-partner-agent-newsletter-and-resources",
+      "version": null,
+      "category": "marketing",
+      "audience": "partner_or_agent_subscriber",
+      "priority": "P2",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "hubspot",
+      "send_mode": "marketing",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/email/6891090/manage",
+      "access_links": [
+        {
+          "label": "Create marketing email",
+          "url": "https://app.hubspot.com/email/6891090/manage",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "edition_title",
+          "type": "string",
+          "required": false,
+          "fallback": null,
+          "source": "Approved partner/agent editorial title",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "resource_urls",
+          "type": "array",
+          "required": false,
+          "fallback": null,
+          "source": "Verified published resource links",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "editorial.partner_resources.approved",
+        "source": "Operator-approved targeted HubSpot campaign",
+        "identity_key": "campaign_id + contact_id",
+        "required_evidence": "Opted-in partner/agent segments",
+        "contract_status": "proposed",
+        "description": "Opted-in partners/agents (separate lists)"
+      },
+      "timing": {
+        "description": "Periodic new assets or program improvements",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "separate_marketing_consent",
+        "recipient_identity_verified",
+        "Opted-in partner/agent segments"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "marketing_consent_revoked",
+        "already_sent_edition"
+      ],
+      "sequence_id": "editorial_marketing",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": null,
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Make it worth opening: new referral resources, practical operating examples, training.",
+      "media_assets": []
+    },
+    {
+      "template_id": "M04",
+      "name": "Funding Agency Blueprint newsletter",
+      "slug": "m04-funding-agency-blueprint-newsletter",
+      "version": null,
+      "category": "marketing",
+      "audience": "newsletter_subscriber",
+      "priority": "P2",
+      "status": "proposed",
+      "status_detail": "Proposed",
+      "platform": "hubspot",
+      "send_mode": "marketing",
+      "platform_template_id": null,
+      "platform_url": "https://app.hubspot.com/email/6891090/manage",
+      "access_links": [
+        {
+          "label": "Create marketing email",
+          "url": "https://app.hubspot.com/email/6891090/manage",
+          "kind": "creation_workspace"
+        }
+      ],
+      "automation_id": null,
+      "automation_url": null,
+      "source_files": [],
+      "sender": "admin@distilledfunding.com",
+      "sender_options": [
+        "admin@distilledfunding.com"
+      ],
+      "display_name": "Moonshine Capital",
+      "reply_to": null,
+      "signature_id": null,
+      "subject": null,
+      "preview_text": null,
+      "body_format": null,
+      "body_source": null,
+      "variables": [
+        {
+          "key": "edition_number",
+          "type": "integer",
+          "required": false,
+          "fallback": null,
+          "source": "Published FAB edition number",
+          "binding": "recommended_runtime_variable"
+        },
+        {
+          "key": "edition_url",
+          "type": "string",
+          "required": true,
+          "fallback": null,
+          "source": "Verified published edition",
+          "binding": "recommended_runtime_variable"
+        }
+      ],
+      "trigger": {
+        "event": "editorial.fab_edition.approved",
+        "source": "Published FAB edition and approved campaign",
+        "identity_key": "edition_id + contact_id",
+        "required_evidence": "Newsletter subscriber consent and approved edition",
+        "contract_status": "proposed",
+        "description": "Newsletter subscribers only"
+      },
+      "timing": {
+        "description": "Per editorial edition",
+        "delay_minutes": null,
+        "local_window_start": null,
+        "local_window_end": null,
+        "submission_cutoff": null,
+        "overnight_send_time": null,
+        "timezone_rule": null,
+        "days": null,
+        "delay_min_days": null,
+        "delay_max_days": null,
+        "anchor_event": null
+      },
+      "eligibility": [
+        "separate_marketing_consent",
+        "recipient_identity_verified",
+        "Newsletter subscriber consent and approved edition"
+      ],
+      "stop_conditions": [
+        "duplicate_send",
+        "withdrawal_or_opt_out",
+        "marketing_consent_revoked",
+        "already_sent_edition"
+      ],
+      "sequence_id": "editorial_marketing",
+      "sequence_step": null,
+      "next_template_ids": [],
+      "cta_links": [
+        {
+          "label": "Read this edition",
+          "url": null,
+          "kind": "newsletter",
+          "affiliate_attribution": null,
+          "verified_at": null,
+          "requires_runtime_resolution": true
+        }
+      ],
+      "crm_logging": {
+        "enabled": null,
+        "method": null,
+        "contact_match": null,
+        "deal_match": null,
+        "owner_id": null,
+        "verification_status": null,
+        "recommended": false
+      },
+      "tracking": {
+        "delivery": true,
+        "open": true,
+        "click": true,
+        "reply": null,
+        "provider": "hubspot",
+        "webhook_url": null,
+        "verification_status": "Platform tracking to verify before activation."
+      },
+      "idempotency_key": null,
+      "retention": null,
+      "format_qa": {
+        "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
+        "signature": "correct_sender_signature",
+        "links": "verify_destination_and_affiliate_attribution",
+        "images": "responsive_and_captioned_where_relevant",
+        "mobile_preview": "required_before_first_send_or_material_revision",
+        "verification_status": "require_render_review_before_activation"
+      },
+      "updated_at": "2026-12-30",
+      "approved_at": null,
+      "review_status": "not_drafted",
+      "last_verified_at": null,
+      "notes": "Separate editorial audience; retain independent FAB identity and published edition link.",
+      "media_assets": []
+    }
+  ],
+  "registry_notes": [
+    "This registry describes present and suggested workflows; it is not an executable send manifest.",
+    "Platform URLs for unsaved templates point to the verified creation workspace; they are not fabricated editor URLs.",
+    "Proposed event names and variables are semantic recommendations, not provider API fields until mapped and tested.",
+    "Use explicit blank lines between paragraphs in HubSpot and verify rendered email before sending.",
+    "All applicant data is represented through variable names; no private applicant records or credentials are included.",
+    "Public repository inventory export: private automation IDs and URLs omitted; local-only source documents remain in the operator workspace. HubSpot slot metadata aligns with the four saved one-to-one templates."
+  ]
+}
