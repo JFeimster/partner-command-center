@@ -119,6 +119,8 @@ module.exports = async function applicantEmailIngest(req, res) {
     state: parsed.state,
     status: parsed.status,
     route_detected: parsed.routeDetected,
+    acquisition: parsed.acquisition,
+    email_provenance: parsed.email_provenance,
     routing_outcome: parsed.routingOutcome,
     source: 'forwarded_email',
     email_subject: clean(body.subject),

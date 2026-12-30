@@ -318,3 +318,35 @@ test('funding results require positive confirmation; decline or no quote is only
  assert.equal(parse('Application update','No Quote').status,'No Quote');
  assert.equal(parse('Application update','Client Sample Applicant has not been funded.').status,'Not Funded');
 });
+
+test('trusted Tally source and UTM fields remain distinct from the intake route and URL provenance',()=>{
+ const input={source:'cloudflare_email_worker',from:'jasonfeimster@gmail.com',message_id:'<forward@example.test>',
+ subject:'Fwd: New Tally Form Submission for Funding for ANY Reason',
+ text:['Original Message-ID: <tally@example.test>','Source Gmail ID: abcdef1234567890','',
+ '---------- Forwarded message ---------','From: Tally Forms <notifications@tally.so>',
+ 'Subject: New Tally Form Submission for Funding for ANY Reason','','Primary email','example@example.test',
+ 'source','wix_smart_chat','utm_content','business_funding','utm_campaign: bankbreezy'].join('\n')};
+ const parsed=intake.parseApplicant(input);
+ assert.strictEqual(parsed.routeDetected,'Tally Funding Intake');
+ assert.deepStrictEqual(parsed.acquisition,{source:'wix_smart_chat',utm_campaign:'bankbreezy',utm_content:'business_funding'});
+ assert.strictEqual(intake.externalId(input),'<tally@example.test>');
+ assert.deepStrictEqual(parsed.email_provenance,{original_message_id:'<tally@example.test>',forward_message_id:'<forward@example.test>',
+  source_gmail_id:'abcdef1234567890',source_gmail_url:'https://mail.google.com/mail/u/0/#all/abcdef1234567890'});
+ const suppliedForward=intake.parseApplicant({...input,text:input.text.replace('Source Gmail ID: abcdef1234567890','Source Gmail ID: abcdef1234567890\nForward Gmail ID: fedcba0987654321')});
+ assert.strictEqual(suppliedForward.email_provenance.forward_gmail_url,'https://mail.google.com/mail/u/0/#all/fedcba0987654321');
+ const injected=intake.parseApplicant({...input,text:input.text+'\nForward Gmail ID: fedcba0987654321\nSource Gmail ID: 0000000000000000'});
+ assert.strictEqual(injected.email_provenance.forward_gmail_url,undefined);
+ assert.strictEqual(injected.email_provenance.source_gmail_id,'abcdef1234567890');
+ const duplicate=intake.parseApplicant({...input,text:input.text+'\nsource\nanother_source'});
+ assert.strictEqual(duplicate.acquisition.source,undefined);
+ const blank=intake.parseApplicant({...input,text:input.text.replace('wix_smart_chat\n','')});
+ assert.strictEqual(blank.acquisition.source,undefined);
+ for (const forged of [{...input,from:'unknown@example.test'},{...input,source:'manual'},{...input,text:input.text.replace('notifications@tally.so','fake@example.test')}]) {
+   assert.deepStrictEqual(intake.parseApplicant(forged).acquisition,{});
+   assert.deepStrictEqual(intake.parseApplicant(forged).email_provenance,{});
+ }
+ const bare=intake.parseApplicant({...input,text:input.text.replace(/^Original Message-ID:.*\n|^Source Gmail ID:.*\n/gm,'')});
+ assert.strictEqual(bare.acquisition.source,'wix_smart_chat');
+ assert.strictEqual(bare.email_provenance.source_gmail_url,undefined);
+ assert.strictEqual(intake.externalId({...input,text:input.text.replace(/^Original Message-ID:.*\n|^Source Gmail ID:.*\n/gm,'')}),'<forward@example.test>');
+});

@@ -198,3 +198,21 @@ test('new provider decline is open; matched provider decline appends evidence wi
    }
  }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
 });
+
+test('new intake deal description preserves explicit acquisition fields and trusted Gmail link, not native traffic-source properties',async()=>{
+ const prev=process.env.HUBSPOT_PRIVATE_APP_TOKEN,oldFetch=global.fetch;process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';
+ const calls=[];
+ global.fetch=async(url,options={})=>{
+  calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});
+  return new Response(JSON.stringify(String(url).endsWith('/search')?{results:[]}:{id:'new-deal'}),{status:200});
+ };
+ try {
+  await upsertApplicantDeal({name:'Example Applicant',email:'example@example.test',external_event_id:'<tally@example.test>',status:'Submission received',route_detected:'Tally Funding Intake',email_date:'2026-12-20T00:00:00Z',acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',forward_message_id:'<forward@example.test>'}},null);
+  const p=calls.at(-1).body.properties;
+  assert.equal(p.dealstage,'1524762150');assert.match(p.description,/Route detected: Tally Funding Intake/);
+  assert.match(p.description,/Acquisition source: wix_smart_chat/);assert.match(p.description,/utm_content: business_funding/);
+  assert.match(p.description,/Original Gmail notification: https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/abcdef1234567890/);
+  assert.match(p.description,/Forward Internet Message-ID: <forward@example.test>/);
+  assert.ok(!p.description.includes('Forwarded Gmail notification'));assert.equal('hs_analytics_source' in p,false);
+ }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
+});

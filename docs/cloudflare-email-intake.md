@@ -48,6 +48,14 @@ Applicant email intake now converges on existing records instead of creating a n
 
 The email parser writes only high-confidence structured fields. Existing lifecycle fields are preserved on later notifications rather than being reset by a routine forwarded email.
 
+#### Acquisition and email provenance
+
+A Tally form submission's explicit \`source\` and \`utm_*\` fields are acquisition evidence, distinct from the transport (\`forwarded_email\`) and intake route (Tally Funding Intake). The existing authenticated Cloudflare worker receipt must have the exact Tally notification subject and verified sender, or the operator's native forward with the matching Tally forwarded header. Read attribution from the original form fields only; absent, conflicting or unusable fields remain unknown. No acquisition category is inferred from provider names, subject keywords or traffic-source properties.
+
+The verified operator preamble containing both the original RFC Message-ID and Source Gmail ID continues to provide the same external replay identity. The original Gmail notification link is built only from that validated Gmail ID; the forward's transport RFC Message-ID is retained separately. A forward Gmail link is omitted unless a distinct, explicitly supplied validated Forward Gmail ID is present. The SMTP worker does not know the Gmail Sent ID by itself. Never use a guessed ID or arbitrary URL from applicant content.
+
+Existing projections preserve this evidence in the HubSpot deal description and Master Applicants notes, without overwriting native traffic-source labels, the sheet event identity columns or current stage. The Notion email audit retains first-touch attribution/provenance across later updates and fills only observed existing UTM properties when blank. The canonical Tally receipt, replay/identity protection and existing automation or dispatch flags remain unchanged. Historical records require a verified, separate backfill; this implementation does not replay notifications or send applicant email.
+
 ### Unknown
 
 Unknown messages return:

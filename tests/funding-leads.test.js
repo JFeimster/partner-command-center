@@ -296,3 +296,20 @@ test('explicit whole-case closure and confirmed funding map correctly without re
  }
  assert.equal(shouldApplyEmailLifecycle({created_time:'2026-12-20T00:00:00Z',properties:{}},{status:'Declined',email_date:'2026-12-21T00:00:00Z'}),false);
 });
+
+test('email attribution uses explicit existing UTM fields; later updates preserve original source and Gmail provenance',()=>{
+ const a={name:'Example Applicant',email:'example@example.test',status:'Submission received',route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890'}};
+ const props=buildEmailFundingLeadProperties(a);
+ const readAudit=p=>JSON.parse(p['API Payload'].rich_text.map(x=>x.text.content).join(''));
+ const audit=readAudit(props);
+ assert.equal(audit.route_detected,'Tally Funding Intake');assert.equal(audit.acquisition.source,'wix_smart_chat');
+ assert.equal(props['UTM Content'].rich_text[0].text.content,'business_funding');assert.equal('UTM Source' in props,false);
+ assert.equal(audit.email_provenance.source_gmail_url,'https://mail.google.com/mail/u/0/#all/abcdef1234567890');
+ const existing={properties:{'API Payload':{rich_text:[{plain_text:JSON.stringify(audit)}]},'UTM Content':{rich_text:[{plain_text:'operator_value'}]}}};
+ const next=buildEmailFundingLeadProperties({...a,external_event_id:'<later@example.test>',status:'Bank Connection Pending',route_detected:'Giggle Finance',acquisition:{utm_content:'later_value'},email_provenance:{}},{isUpdate:true,existing});
+ assert.equal('UTM Content' in next,false);assert.equal(readAudit(next).acquisition.utm_content,'business_funding');
+ assert.equal(readAudit(next).source_event_id,'<later@example.test>');assert.equal(readAudit(next).email_provenance.source_gmail_id,'abcdef1234567890');
+ const long=buildEmailFundingLeadProperties({...a,email_subject:'x'.repeat(1800)});
+ assert.equal(readAudit(long).acquisition.source,'wix_smart_chat');
+ assert.ok(long['API Payload'].rich_text.every(p=>p.text.content.length<=2000));
+});

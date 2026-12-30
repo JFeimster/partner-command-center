@@ -294,3 +294,12 @@ test('provider outcome records an audit note without changing existing stage, ac
    assert.match(initial.AM,/Declined/);
  }
 });
+
+test('observed source attribution and Gmail notification provenance are recorded without changing route or identity columns',()=>{
+ const a={name:'Example Applicant',email:'example@example.test',status:'Submission received',route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890',source_gmail_url:'https://untrusted.example/'},email_date:'2026-12-20T00:00:00Z'};
+ const values=applicantValues(a,{}, {isNew:true});
+ assert.equal(values.D,'Tally Funding Intake'); assert.equal(values.F,'<tally@example.test>');
+ assert.match(values.AM,/Acquisition source: wix_smart_chat/);assert.match(values.AM,/utm_content: business_funding/);
+ assert.match(values.AM,/Original Gmail notification: https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/abcdef1234567890/);
+ assert.ok(!values.AM.includes('untrusted.example'));assert.ok(!values.AM.includes('Forwarded Gmail notification'));
+});
