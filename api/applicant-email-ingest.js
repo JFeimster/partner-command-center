@@ -3,8 +3,9 @@
 const { parseApplicant, externalId, clean } = require('../lib/email-intake');
 const crypto = require('crypto');
 const { isAuthorized, parseBody } = require('../lib/action-auth');
-const { upsertApplicantContact, upsertApplicantDeal } = require('../lib/hubspot-client');
-const { syncApplicant, findApplicantSyncContext, findApplicantIdentityByName, isCaseStartEvent } = require('../lib/google-sheets-sync');
+const { upsertApplicantContact, upsertApplicantDeal, createApplicantProvenanceNote, contactProvenanceIdentity } = require('../lib/hubspot-client');
+const { syncApplicant, findApplicantSyncContext, findApplicantIdentityByName, isCaseStartEvent, verifyApplicantSourceEvidence } = require('../lib/google-sheets-sync');
+const {isTerminalCaseStatus}=require('../lib/funding-status-mapping');
 const { upsertEmailFundingLead } = require('../lib/notion/funding-leads');
 const { validationError, unauthorized, methodNotAllowed, sendJson, created, success } = require('../lib/response');
 
@@ -41,6 +42,13 @@ function persistenceSummary(value) {
   };
 }
 
+function workerProvenanceReceipt(body,applicant) {
+  const forward=clean(applicant?.email_provenance?.forward_message_id);
+  if (body?.source!=='cloudflare_email_worker' || !forward ||
+      !/^[a-f0-9]{64}$/.test(clean(body.message_fingerprint))) return false;
+  const expected=crypto.createHash('sha256').update('message-id:'+forward.replace(/^<|>$/g,'').toLowerCase()).digest('hex').slice(0,32);
+  return clean(body.receipt_id)===expected && Boolean(contactProvenanceIdentity(applicant));
+}
 function logPersistence(externalEventId, persistence, failedSystems, unavailableSystems) {
   const result = failedSystems.length
     ? 'accepted_with_errors'
@@ -53,6 +61,12 @@ function logPersistence(externalEventId, persistence, failedSystems, unavailable
     destinations: {
       hubspot_contact: persistenceSummary(persistence.hubspot_contact),
       hubspot_deal: persistenceSummary(persistence.hubspot_deal),
+      hubspot_contact_provenance: {
+        status: persistence.hubspot_contact_provenance?.status || 'missing',
+        reason: persistence.hubspot_contact_provenance?.reason || null,
+        code: persistence.hubspot_contact_provenance?.code || null,
+        note_id: persistence.hubspot_contact_provenance?.note_id || null
+      },
       notion: persistenceSummary(persistence.notion),
       google_sheets: persistenceSummary(persistence.google_sheets)
     },
@@ -169,8 +183,25 @@ module.exports = async function applicantEmailIngest(req, res) {
     notion_external_lead_id: notion && notion.external_lead_id || null
   }));
 
+  // The existing serialized worker intake plus the direct Sheet's source URL
+  // provide durable replay protection. Persist/verify the row before attempting
+  // a contact-only note. Do not treat uncertain or old receipts as fresh.
+  let contactProvenance={status:'skipped',reason:'missing_verified_original_identity'};
+  const trustedWorker=Boolean(parsed.email) && workerProvenanceReceipt(body,applicant);
+  if (trustedWorker && hubspotContact?.contact_id && hubspotContact.status!=='failed') {
+    const replay=Boolean(existingSheetContext?.source_gmail_evidence || existingSheetContext?.match_strategy==='external_event_id' ||
+      notion?.status==='duplicate_replayed' || hubspotDeal?.match_strategy==='external_event_id');
+    const terminal=isTerminalCaseStatus(existingSheetContext?.status);
+    const eligible=!replay && !terminal && !existingSheetContext?.ambiguous && existingSheetContext?.status!=='failed' &&
+      notion?.status!=='failed' && hubspotDeal?.status!=='failed' &&
+      sheets?.mode==='direct_google_sheets_api' && sheets?.status==='synced';
+    const durable=eligible ? await capture(()=>verifyApplicantSourceEvidence(applicant,sheets,hubspotContact.contact_id)) : false;
+    contactProvenance=await createApplicantProvenanceNote(applicant,hubspotContact.contact_id,{trustedWorker,replay,terminal,canCreate:durable===true});
+  }
+
   const persistence = {
     hubspot_contact: hubspotContact,
+    hubspot_contact_provenance:contactProvenance,
     hubspot_deal: hubspotDeal,
     notion,
     google_sheets: sheets
@@ -231,4 +262,4 @@ module.exports = async function applicantEmailIngest(req, res) {
   }));
 };
 
-module.exports._private = { failureResult, capture, persistenceSummary, logPersistence };
+module.exports._private = { failureResult, capture, persistenceSummary, logPersistence, workerProvenanceReceipt };

@@ -303,3 +303,16 @@ test('observed source attribution and Gmail notification provenance are recorded
  assert.match(values.AM,/Original Gmail notification: https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/abcdef1234567890/);
  assert.ok(!values.AM.includes('untrusted.example'));assert.ok(!values.AM.includes('Forwarded Gmail notification'));
 });
+
+test('existing source provenance in direct sheet notes is an exact durable replay marker',()=>{
+ const {rowHasSourceGmailEvidence}=require('../lib/google-sheets-sync');
+ const a={email_provenance:{source_gmail_id:'abcdef1234567890'}}, index=[...'AM'].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1, row=new Array(46).fill('');
+ for (const link of ['https://mail.google.com/mail/u/0/#all/abcdef1234567890','https://mail.google.com/mail/u/?authuser=jasonfeimster%40gmail.com#all/abcdef1234567890','Source Gmail ID: abcdef1234567890']) {
+  row[index]='Prior notes | Original Gmail notification: '+link+' | more notes';
+  assert.equal(rowHasSourceGmailEvidence(row,a),true);
+ }
+ for (const link of ['https://untrusted.example/#all/abcdef1234567890','https://mail.google.com/mail/u/0/#all/abcdef12345678901','https://mail.google.com/mail/u/0/#all/fedcba9876543210']) {
+  row[index]=link;assert.equal(rowHasSourceGmailEvidence(row,a),false);
+ }
+ assert.equal(rowHasSourceGmailEvidence(row,{}),false);
+});

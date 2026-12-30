@@ -350,3 +350,18 @@ test('trusted Tally source and UTM fields remain distinct from the intake route 
  assert.strictEqual(bare.email_provenance.source_gmail_url,undefined);
  assert.strictEqual(intake.externalId({...input,text:input.text.replace(/^Original Message-ID:.*\n|^Source Gmail ID:.*\n/gm,'')}),'<forward@example.test>');
 });
+
+test('source timeline timestamp comes only from timezone-qualified verified original notification metadata',()=>{
+ const input={source:'cloudflare_email_worker',from:'jasonfeimster@gmail.com',message_id:'<forward@example.test>',
+ subject:'Fwd: New Tally Form Submission for Funding for ANY Reason',text:[
+  'Original Message-ID: <tally@example.test>','Source Gmail ID: abcdef1234567890','',
+  '---------- Forwarded message ---------','From: Tally Forms <notifications@tally.so>',
+  'Date: Wed, 16 Dec 2026 23:48:15 -0500','Subject: New Tally Form Submission for Funding for ANY Reason','','Primary email','example@example.test','source','wix_smart_chat'
+ ].join('\n')};
+ assert.strictEqual(intake.parseApplicant(input).email_provenance.original_notification_at,'2026-12-17T04:48:15.000Z');
+ const display={...input,text:input.text.replace('Wed, 16 Dec 2026 23:48:15 -0500','Wed, Dec 16, 2026 at 11:48 PM')};
+ assert.strictEqual(intake.parseApplicant(display).email_provenance.original_notification_at,undefined);
+ const exact={...display,text:'Source Gmail Date: 2026-12-17T04:48:15.000Z\n'+display.text};
+ assert.strictEqual(intake.parseApplicant(exact).email_provenance.original_notification_at,'2026-12-17T04:48:15.000Z');
+ assert.strictEqual(intake.parseApplicant({...input,text:'Source Gmail Date: 2026-12-17T04:48:16.123Z\n'+input.text}).email_provenance.original_notification_at,'2026-12-17T04:48:16.123Z');
+});

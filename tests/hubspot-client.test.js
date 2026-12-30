@@ -216,3 +216,50 @@ test('new intake deal description preserves explicit acquisition fields and trus
   assert.ok(!p.description.includes('Forwarded Gmail notification'));assert.equal('hs_analytics_source' in p,false);
  }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
 });
+
+test('verified contact intake note uses exact original timestamp, source links and only contact association',async()=>{
+ const {createApplicantProvenanceNote}=require('../lib/hubspot-client');
+ const applicant={name:'Synthetic Applicant',email:'sensitive@example.test',birth_date:'2000-01-01',raw_body_preview:'financial details',route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',
+ acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',forward_message_id:'<forward@example.test>',original_notification_at:'2026-12-17T04:48:15.000Z'}};
+ const calls=[];
+ const request=async(path,options)=>{calls.push({path,...options});return path.endsWith('/search')?{total:0,results:[]}:{id:'12345'}};
+ const result=await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,canCreate:true},request);
+ assert.equal(result.status,'created');assert.equal(calls.length,2);
+ assert.equal(calls[0].body.limit,10);assert.ok(calls[0].body.filterGroups.every(g=>g.filters.some(f=>f.propertyName==='associations.contact'&&f.value==='456')));
+ const body=calls[1].body;assert.equal(body.properties.hs_timestamp,'2026-12-17T04:48:15.000Z');
+ assert.deepEqual(body.associations,[{to:{id:'456'},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:202}]}]);
+ assert.match(body.properties.hs_note_body,/Verified funding intake provenance/);
+ assert.match(body.properties.hs_note_body,/wix_smart_chat/);assert.match(body.properties.hs_note_body,/business_funding/);
+ assert.match(body.properties.hs_note_body,/https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/abcdef1234567890/);
+ assert.match(body.properties.hs_note_body,/intakeprovenance[a-f0-9]{64}/);
+ for(const privateValue of ['Synthetic Applicant','sensitive@example.test','2000-01-01','financial details']) assert.ok(!body.properties.hs_note_body.includes(privateValue));
+});
+test('legacy contact note with exact source ID or verified hash is preserved, while replay/uncertain write never creates twice',async()=>{
+ const {createApplicantProvenanceNote,contactProvenanceIdentity}=require('../lib/hubspot-client');
+ const applicant={route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',original_notification_at:'2026-12-17T04:48:15.000Z'}};
+ let posts=0; const lookup=text=>async(path)=>{if(path.endsWith('/search'))return {total:text?1:0,results:text?[{id:'789',properties:{hs_note_body:text}}]:[]};posts++;throw Error('timeout after possible create');};
+ for (const text of ['Verified funding intake provenance https://mail.google.com/mail/u/?authuser=jasonfeimster%40gmail.com#all/abcdef1234567890','Source Gmail ID: abcdef1234567890','Original Internet Message-ID: &lt;tally@example.test&gt;',contactProvenanceIdentity(applicant).marker]) {
+  const result=await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,canCreate:true},lookup(text));assert.equal(result.status,'preserved');
+ }
+ assert.equal(posts,0);
+ assert.equal((await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,replay:true},lookup(''))).status,'review_required');
+ assert.equal((await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,canCreate:true,terminal:true},lookup(''))).status,'skipped');
+ assert.equal((await createApplicantProvenanceNote(applicant,'456',{trustedWorker:false,canCreate:true},lookup(''))).status,'skipped');
+ assert.equal((await createApplicantProvenanceNote({...applicant,email_provenance:{}},'456',{trustedWorker:true,canCreate:true},lookup(''))).status,'skipped');
+ assert.equal((await createApplicantProvenanceNote({...applicant,email_provenance:{...applicant.email_provenance,original_notification_at:undefined}},'456',{trustedWorker:true,canCreate:true},lookup(''))).status,'review_required');
+ assert.equal(posts,0);
+ const uncertain=await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,canCreate:true},lookup(''));
+ assert.equal(uncertain.code,'hubspot_contact_provenance_create_uncertain');assert.equal(posts,1);
+ const retry=await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,replay:true,canCreate:true},lookup(''));
+ assert.equal(retry.status,'review_required');assert.equal(posts,1);
+});
+test('contact note worker receipt identity must derive from actual forward Message-ID',()=>{
+ const {workerProvenanceReceipt}=require('../api/applicant-email-ingest')._private;
+ const {createHash}=require('crypto');
+ const a={route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',forward_message_id:'<Forward@example.test>'}};
+ const b={source:'cloudflare_email_worker',message_fingerprint:'a'.repeat(64),receipt_id:createHash('sha256').update('message-id:forward@example.test').digest('hex').slice(0,32)};
+ assert.equal(workerProvenanceReceipt(b,a),true);
+ assert.equal(workerProvenanceReceipt({...b,source:'manual'},a),false);
+ assert.equal(workerProvenanceReceipt({...b,receipt_id:'0'.repeat(32)},a),false);
+ assert.equal(workerProvenanceReceipt(b,{...a,external_event_id:'<other@example.test>'}),false);
+});
