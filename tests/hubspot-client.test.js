@@ -107,7 +107,7 @@ test('HubSpot deal create 409 reuses the deal matching the source event', async 
     return new Response(JSON.stringify(next.body), { status: next.status });
   };
   try {
-    const result = await upsertApplicantDeal({ email: 'jane@example.com', name: 'Jane Smith', external_event_id: eventId }, null);
+    const result = await upsertApplicantDeal({ email: 'jane@example.com', name: 'Jane Smith', status: 'qualified', external_event_id: eventId }, null);
     assert.equal(result.status, 'preserved_after_conflict');
     assert.equal(result.deal_id, 'deal-1');
     assert.equal(calls.filter((call) => call.method === 'POST' && call.url.endsWith('/crm/v3/objects/deals')).length, 1);
