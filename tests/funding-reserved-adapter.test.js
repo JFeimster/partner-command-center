@@ -12,8 +12,9 @@ test('reserved adapter makes one standard deal POST and never retries uncertain 
  if(String(url).endsWith('/deals'))throw Error('timeout');
  throw Error('unexpected request');};
  try {
- const applicant={external_event_id:requestId,source:'tally_canonical',name:'Test',email:'test@example.com',route_detected:'business'};
+ const applicant={status:'qualified',external_event_id:requestId,source:'tally_canonical',name:'Test',email:'test@example.com',route_detected:'business'};
  await assert.rejects(createReservedFundingDeal(applicant,{request_id:requestId,state:'bound',attempt_id:'a'}));
+ await assert.rejects(createReservedFundingDeal({...applicant,status:'manual_review'},{request_id:requestId,state:'creating',attempt_id:'a'}));
  assert.equal(calls.length,0);
  await assert.rejects(createReservedFundingDeal(applicant,{request_id:requestId,state:'creating',attempt_id:'a'}),/timeout/);
  const posts=calls.filter(c=>c.url.endsWith('/deals'));assert.equal(posts.length,1);
