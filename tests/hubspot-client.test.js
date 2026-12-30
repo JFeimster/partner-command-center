@@ -220,7 +220,7 @@ test('new intake deal description preserves explicit acquisition fields and trus
 test('verified contact intake note uses exact original timestamp, source links and only contact association',async()=>{
  const {createApplicantProvenanceNote}=require('../lib/hubspot-client');
  const applicant={name:'Synthetic Applicant',email:'sensitive@example.test',birth_date:'2000-01-01',raw_body_preview:'financial details',route_detected:'Tally Funding Intake',external_event_id:'<tally@example.test>',
- acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',forward_message_id:'<forward@example.test>',original_notification_at:'2026-12-17T04:48:15.000Z'}};
+ requested_funding_type:'Business Funding',acquisition:{source:'wix_smart_chat',utm_content:'business_funding'},email_provenance:{source_gmail_id:'abcdef1234567890',original_message_id:'<tally@example.test>',forward_message_id:'<forward@example.test>',original_notification_at:'2026-12-17T04:48:15.000Z'}};
  const calls=[];
  const request=async(path,options)=>{calls.push({path,...options});return path.endsWith('/search')?{total:0,results:[]}:{id:'12345'}};
  const result=await createApplicantProvenanceNote(applicant,'456',{trustedWorker:true,canCreate:true},request);
@@ -229,7 +229,7 @@ test('verified contact intake note uses exact original timestamp, source links a
  const body=calls[1].body;assert.equal(body.properties.hs_timestamp,'2026-12-17T04:48:15.000Z');
  assert.deepEqual(body.associations,[{to:{id:'456'},types:[{associationCategory:'HUBSPOT_DEFINED',associationTypeId:202}]}]);
  assert.match(body.properties.hs_note_body,/Verified funding intake provenance/);
- assert.match(body.properties.hs_note_body,/wix_smart_chat/);assert.match(body.properties.hs_note_body,/business_funding/);
+ assert.match(body.properties.hs_note_body,/wix_smart_chat/);assert.match(body.properties.hs_note_body,/business_funding/);assert.match(body.properties.hs_note_body,/Requested funding type: Business Funding/);
  assert.match(body.properties.hs_note_body,/https:\/\/mail\.google\.com\/mail\/u\/0\/#all\/abcdef1234567890/);
  assert.match(body.properties.hs_note_body,/intakeprovenance[a-f0-9]{64}/);
  for(const privateValue of ['Synthetic Applicant','sensitive@example.test','2000-01-01','financial details']) assert.ok(!body.properties.hs_note_body.includes(privateValue));
@@ -262,4 +262,30 @@ test('contact note worker receipt identity must derive from actual forward Messa
  assert.equal(workerProvenanceReceipt({...b,source:'manual'},a),false);
  assert.equal(workerProvenanceReceipt({...b,receipt_id:'0'.repeat(32)},a),false);
  assert.equal(workerProvenanceReceipt(b,{...a,external_event_id:'<other@example.test>'}),false);
+});
+
+test('trusted Tally contact mapping fills only returned blank native fields, preserving manual and social-sync properties',async()=>{
+ const prev=process.env.HUBSPOT_PRIVATE_APP_TOKEN,oldFetch=global.fetch;process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';
+ const applicant={name:'Example Person',email:'sample@example.test',route_detected:'Tally Funding Intake',phone:'unverified',city:'Unverified',business_name:'Unverified Co'};
+ const tallyFields={dob:'2000-02-29',address:'123 Example Street',zip:'01234',phone:'2125550100',city:'New York',state:'New York',funding_requested:'$25,000 - $50,000',date_of_birth:'not permitted',purpose:'not permitted'};
+ const calls=[];
+ try {
+  global.fetch=async(url,options={})=>{
+   calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});
+   if(String(url).endsWith('/search'))return new Response(JSON.stringify({results:[{id:'123',properties:{email:'sample@example.test',firstname:'Example',lastname:'Person',address:'Manual Street',dob:'1999-01-01',zip:'00011',city:'',state:null,phone:'Manual Phone',funding_requested:null}}]}),{status:200});
+   return new Response(JSON.stringify({id:'123'}),{status:200});
+  };
+  const result=await upsertApplicantContact(applicant,{tallyFields});assert.equal(result.status,'updated');
+  assert.ok(calls[0].body.properties.includes('dob'));assert.ok(calls[0].body.properties.includes('funding_requested'));
+  assert.deepEqual(calls.at(-1).body.properties,{city:'New York',state:'New York',funding_requested:'$25,000 - $50,000'});
+  calls.length=0;
+  global.fetch=async(url,options={})=>{calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});return new Response(JSON.stringify({results:[{id:'456',properties:{email:'primary@example.test',hs_additional_emails:'sample@example.test',firstname:'Example',lastname:'Person',dob:null,address:null,zip:null}}]}),{status:200});};
+  assert.equal((await upsertApplicantContact(applicant,{tallyFields})).status,'preserved');assert.equal(calls.length,1);
+  calls.length=0;
+  global.fetch=async(url,options={})=>{calls.push({url:String(url),method:options.method,body:options.body && JSON.parse(options.body)});return new Response(JSON.stringify(String(url).endsWith('/search')?{results:[]}:{id:'789'}),{status:200});};
+  assert.equal((await upsertApplicantContact(applicant,{tallyFields})).status,'created');
+  const p=calls.at(-1).body.properties;
+  assert.equal(p.dob,'2000-02-29');assert.equal(p.zip,'01234');assert.equal(p.funding_requested,'$25,000 - $50,000');
+  assert.equal(p.address,'123 Example Street');assert.ok(!('date_of_birth' in p));assert.ok(!('purpose'in p));assert.ok(!('company'in p));
+ }finally{global.fetch=oldFetch;if(prev===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=prev;}
 });

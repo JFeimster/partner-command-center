@@ -365,3 +365,50 @@ test('source timeline timestamp comes only from timezone-qualified verified orig
  assert.strictEqual(intake.parseApplicant(exact).email_provenance.original_notification_at,'2026-12-17T04:48:15.000Z');
  assert.strictEqual(intake.parseApplicant({...input,text:'Source Gmail Date: 2026-12-17T04:48:16.123Z\n'+input.text}).email_provenance.original_notification_at,'2026-12-17T04:48:16.123Z');
 });
+
+function sampleTrustedTallyContact(overrides={}) {
+ const fields={ 'Primary email':'sample@example.test','What is your first name?':'Example','What is your last name?':'Person',
+ 'Birth date':'Feb 29, 2000','Address':'123 Example Street Apt 4','City':'New York','State':'New York','Zip Code':'10001',
+ 'Phone number':'(212) 555-0100','Desired amount of funding?':'$25,001 - $49,999','What type of funding are you seeking?':'Business Funding',...overrides};
+ return {source:'cloudflare_email_worker',from:'jasonfeimster@gmail.com',message_id:'<forward@example.test>',
+ subject:'Fwd: New Tally Form Submission for Funding for ANY Reason',text:[
+ 'Original Message-ID: <tally@example.test>','Source Gmail ID: abcdef1234567890','',
+ '---------- Forwarded message ---------','From: Tally Forms <notifications@tally.so>',
+ 'Date: Wed, 16 Dec 2026 23:48:15 -0500','Subject: New Tally Form Submission for Funding for ANY Reason','',
+ ...Object.entries(fields).flat()
+ ].join('\n')};
+}
+test('actual verified original Tally contact answers map only exact compatible fields and ranges',()=>{
+ const read=(overrides={})=>intake.parseTrustedTallyContactFields(sampleTrustedTallyContact(overrides),'sample@example.test');
+ const out=read();
+ assert.deepStrictEqual(out.contact,{dob:'2000-02-29',address:'123 Example Street Apt 4',city:'New York',state:'New York',zip:'10001',phone:'(212) 555-0100',funding_requested:'$25,000 - $50,000'});
+ assert.strictEqual(out.desiredFunding,'$25,001 - $49,999');assert.strictEqual(out.requestedType,'Business Funding');
+ for(const [source,target] of [
+  ['$0 - $25,000','Less than $25,000'],['$25,001 - $49,999','$25,000 - $50,000'],['$50,000 - $99,999','$50,000 - $100,000'],
+  ['$100,000 - $149,999','$100,000 - $150,000'],['$200,000 - $299,999','$200,000 - $300,000'],['$1M - $5M','$1,000,000 - $5,000,000'],['$5M+','$5M+']
+ ]) assert.strictEqual(read({'Desired amount of funding?':source}).contact.funding_requested,target);
+ for(const source of ['$0 - $15,000','$100,000 - $149,000','$50,000','$25,000 - $100,000']) {
+  const incompatible=read({'Desired amount of funding?':source});
+  assert.strictEqual(incompatible.contact.funding_requested,undefined);
+  assert.strictEqual(incompatible.desiredFunding,source);
+ }
+ assert.strictEqual(read({'Birth date':'February 29, 2012'}).contact.dob,'2012-02-29'); // actual past date, not an eligibility test
+ for(const invalid of ['Feb 29, 1999','Jun 31, 2000','January 1, 2099']) assert.strictEqual(read({'Birth date':invalid}).contact.dob,undefined);
+ assert.strictEqual(read({'Birth date':'2000-02-29'}).contact.dob,'2000-02-29');
+ assert.strictEqual(read({'Zip Code':'9999'}).contact.zip,undefined);
+ assert.strictEqual(read({'Zip Code':'01234-5678','State':'MA'}).contact.zip,'01234-5678');
+ assert.strictEqual(read({'State':'not a state'}).contact.state,undefined);
+ assert.strictEqual(read({'City':'Example'}).contact.city,undefined);
+ assert.strictEqual(read({'City':'123 Main St'}).contact.city,undefined);
+ assert.strictEqual(read({'Address':'Example'}).contact.address,undefined);
+ assert.strictEqual(read({'City':'','Zip Code':'','Birth date':''}).contact.city,undefined);
+ const duplicate=sampleTrustedTallyContact();duplicate.text+='\nBirth date\nJan 1, 2001';
+ assert.strictEqual(intake.parseTrustedTallyContactFields(duplicate,'sample@example.test').contact.dob,undefined);
+});
+test('untrusted, missing or conflicting original Tally email identities cannot supply sensitive contact data',()=>{
+ const input=sampleTrustedTallyContact();
+ for (const x of [{...input,from:'unknown@example.test'},{...input,source:'manual'},{...input,text:input.text.replace('notifications@tally.so','fake@example.test')},{...input,text:input.text.replace(/^Original Message-ID:.*\n|^Source Gmail ID:.*\n/gm,'')}]) {
+  assert.strictEqual(intake.parseTrustedTallyContactFields(x,'sample@example.test'),null);
+ }
+ assert.strictEqual(intake.parseTrustedTallyContactFields(input,'other@example.test'),null);
+});

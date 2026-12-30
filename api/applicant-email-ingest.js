@@ -1,6 +1,6 @@
 'use strict';
 
-const { parseApplicant, externalId, clean } = require('../lib/email-intake');
+const { parseApplicant, externalId, clean, parseTrustedTallyContactFields } = require('../lib/email-intake');
 const crypto = require('crypto');
 const { isAuthorized, parseBody } = require('../lib/action-auth');
 const { upsertApplicantContact, upsertApplicantDeal, createApplicantProvenanceNote, contactProvenanceIdentity } = require('../lib/hubspot-client');
@@ -118,19 +118,22 @@ module.exports = async function applicantEmailIngest(req, res) {
     }));
   }
 
+  const tally = parsed.email ? parseTrustedTallyContactFields(body,parsed.email) : null;
+  const tallyRoute=parsed.routeDetected==='Tally Funding Intake';
   const applicant = {
     external_event_id: externalId(body || {}),
     receipt_id: clean(body.receipt_id) || '',
     name: parsed.name || (resolvedIdentity && resolvedIdentity.name) || resolvedEmail,
     email: resolvedEmail.toLowerCase(),
-    phone: parsed.phone || (resolvedIdentity && resolvedIdentity.phone) || '',
-    business_name: parsed.businessName || (resolvedIdentity && resolvedIdentity.business_name) || '',
+    phone: tally ? (tally.contact.phone || '') : parsed.phone || (resolvedIdentity && resolvedIdentity.phone) || '',
+    business_name: tally ? '' : parsed.businessName || (resolvedIdentity && resolvedIdentity.business_name) || '',
     monthly_revenue: parsed.monthlyRevenue || parsed.revenue,
     lowest_monthly_revenue: parsed.lowestMonthlyRevenue,
-    desired_funding_amount: parsed.desiredFunding,
+    desired_funding_amount: tally ? (tally.desiredFunding || '') : parsed.desiredFunding,
+    ...(tally?.requestedType ? {requested_funding_type:tally.requestedType} : {}),
     account_type: parsed.bankAccountType,
-    city: parsed.city,
-    state: parsed.state,
+    city: tally ? (tally.contact.city || '') : parsed.city,
+    state: tally ? (tally.contact.state || '') : parsed.state,
     status: parsed.status,
     route_detected: parsed.routeDetected,
     acquisition: parsed.acquisition,
@@ -140,10 +143,20 @@ module.exports = async function applicantEmailIngest(req, res) {
     email_subject: clean(body.subject),
     email_from: clean(body.from),
     email_date: clean(parsed.originalEmailDate || body.date),
-    raw_body_preview: parsed.raw_text.slice(0, 1200)
+    raw_body_preview: tallyRoute ? '' : parsed.raw_text.slice(0, 1200)
   };
 
-  const hubspotContact = await capture(() => upsertApplicantContact(applicant));
+  const hubspotContact = await capture(async()=>{
+    try {return await upsertApplicantContact(applicant,{tallyFields:tally?.contact || null});}
+    catch(error) {
+      // CRM validation messages may echo rejected DOB/address values. Do not
+      // expose these in the endpoint response or downstream persistence summary.
+      if (tally && error?.code!=='hubspot_applicant_identity_ambiguous') {
+        throw Object.assign(new Error('HubSpot contact application mapping failed.'),{code:error?.code || 'hubspot_contact_mapping_error',status:error?.status});
+      }
+      throw error;
+    }
+  });
   const alternate = hubspotContact.primary_email && hubspotContact.primary_email !== applicant.email;
   // Do not write independent sinks under a conflicting identity. The verified
   // alternate still uses the same HubSpot contact, but needs an explicit case binding.
