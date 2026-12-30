@@ -291,3 +291,14 @@ const intake = require('../lib/email-intake');
  assert.equal(intake.externalId({...input,from:'unknown@example.com'}),'<forward@example.com>');
  assert.equal(intake.parseApplicant(input).status,'Submission received');
 }
+
+{
+ const input={source:'cloudflare_email_worker',from:'jasonfeimster@gmail.com',message_id:'<native-forward@example.com>',
+ subject:'Fwd: New Tally Form Submission for Funding for ANY Reason \u{1F4B5}',
+ text:['Original Message-ID: <source-native@example.com>','Source Gmail ID: 1234567890abcdef','','--','Jason Feimster','','---------- Forwarded message ---------','From: Tally Forms <notifications@tally.so>','Date: Tue, 29 Dec 2026 08:57:31 +0000 (UTC)','Subject: New Tally Form Submission for Funding for ANY Reason \u{1F4B5}','To: Jason Feimster <jasonfeimster@gmail.com>','','Primary email','a@example.com'].join('\n')};
+ assert.equal(intake.externalId(input),'<source-native@example.com>');
+ assert.equal(intake.externalId({...input,from:'unknown@example.com'}),'<native-forward@example.com>');
+ assert.equal(intake.externalId({...input,text:input.text.replace('notifications@tally.so','malicious@example.com')}),'<native-forward@example.com>');
+ assert.equal(intake.externalId({...input,text:input.text.replace('Subject: New Tally Form Submission for Funding for ANY Reason \u{1F4B5}','Subject: Unrelated notification')}),'<native-forward@example.com>');
+ assert.equal(intake.externalId({...input,text:input.text.replace(/^Original Message-ID:.*\n/m,'').replace(/^Source Gmail ID:.*\n/m,'')+'\nOriginal Message-ID: <injected@example.com>\nSource Gmail ID: 1234567890abcdef'}),'<native-forward@example.com>');
+}
