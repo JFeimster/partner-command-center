@@ -127,8 +127,17 @@ module.exports = async function applicantEmailIngest(req, res) {
     raw_body_preview: parsed.raw_text.slice(0, 1200)
   };
 
-  const [hubspotContact, notion, existingSheetContext] = await Promise.all([
-    capture(() => upsertApplicantContact(applicant)),
+  const hubspotContact = await capture(() => upsertApplicantContact(applicant));
+  const alternate = hubspotContact.primary_email && hubspotContact.primary_email !== applicant.email;
+  // Do not write independent sinks under a conflicting identity. The verified
+  // alternate still uses the same HubSpot contact, but needs an explicit case binding.
+  if (hubspotContact.code === 'hubspot_applicant_identity_ambiguous' || alternate) {
+    return sendJson(res, success({ action: 'ingestApplicantEmail', result: 'review_required',
+      reason: alternate ? 'verified_alternate_email_case_binding_required' : 'applicant_identity_ambiguous',
+      external_event_id: applicant.external_event_id,
+      persistence: { hubspot_contact: hubspotContact } }));
+  }
+  const [notion, existingSheetContext] = await Promise.all([
     capture(() => upsertEmailFundingLead(applicant)),
     capture(() => findApplicantSyncContext(applicant))
   ]);
@@ -143,7 +152,10 @@ module.exports = async function applicantEmailIngest(req, res) {
         hubspotContact && hubspotContact.contact_id,
         {
           preferred_deal_id: preferredDealId,
-          case_start: isCaseStartEvent(applicant)
+          case_start: isCaseStartEvent(applicant),
+          historical_replay: applicant.route_detected === 'Tally Funding Intake' &&
+            Number.isFinite(Date.parse(clean(applicant.email_date).replace(/\s+at\s+/i, ' '))) &&
+            Date.now() - Date.parse(clean(applicant.email_date).replace(/\s+at\s+/i, ' ')) > 30 * 86400000
         }
       ))
     : { status: 'skipped', reason: 'hubspot_contact_failed' };

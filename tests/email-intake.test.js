@@ -281,3 +281,13 @@ const intake = require('../lib/email-intake');
 
   console.log('email-intake tests passed');
 })();
+
+{
+ const input={source:'cloudflare_email_worker',from:'jasonfeimster@gmail.com',message_id:'<forward@example.com>',
+ subject:'New Tally Form Submission for Funding for ANY Reason',
+ text:'---------- Forwarded message ---------\nFrom: Tally Forms <notifications@tally.so>\nOriginal Message-ID: <source@example.com>\nSource Gmail ID: 1234567890abcdef\n\nPrimary email\na@example.com'};
+ assert.equal(intake.externalId(input),'<source@example.com>');
+ assert.equal(intake.externalId({...input,message_id:'<another-forward@example.com>'}),'<source@example.com>');
+ assert.equal(intake.externalId({...input,from:'unknown@example.com'}),'<forward@example.com>');
+ assert.equal(intake.parseApplicant(input).status,'Submission received');
+}

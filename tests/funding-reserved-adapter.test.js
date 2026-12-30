@@ -8,7 +8,7 @@ test('reserved adapter makes one standard deal POST and never retries uncertain 
  const old=global.fetch,token=process.env.HUBSPOT_PRIVATE_APP_TOKEN;
  process.env.HUBSPOT_PRIVATE_APP_TOKEN='fake';const calls=[];
  global.fetch=async(url,opts)=>{calls.push({url:String(url),method:opts.method,body:opts.body&&JSON.parse(opts.body)});
- if(String(url).endsWith('/contacts/search'))return new Response(JSON.stringify({results:[{id:'321',properties:{firstname:'Test'}}]}),{status:200});
+ if(String(url).endsWith('/contacts/search'))return new Response(JSON.stringify({results:[{id:'321',properties:{firstname:'Test',email:'test@example.com'}}]}),{status:200});
  if(String(url).endsWith('/deals'))throw Error('timeout');
  throw Error('unexpected request');};
  try {

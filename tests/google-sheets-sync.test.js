@@ -265,3 +265,11 @@ test('separated BankBreezy application starts create distinct cases', () => {
     stableApplicantRecordId('repeat@example.com', '2026-03-15T12:00:00Z', 'BankBreezy')
   );
 });
+
+test('positional append writes records and phone as typed literal cells from A to AT', () => {
+ const cells=require('../lib/google-sheets-sync').positionalApplicantCells({A:'id',M:'a@example.com',N:'+15550101010',AT:'a@example.com'});
+ assert.equal(cells.length,46);assert.equal(cells[0].userEnteredValue.stringValue,'id');
+ assert.equal(cells[12].userEnteredValue.stringValue,'a@example.com');assert.equal(cells[13].userEnteredValue.stringValue,'+15550101010');
+ assert.equal(cells[45].userEnteredValue.stringValue,'a@example.com');
+ assert.equal(normalizedStatus('Submission received'),'Submitted');assert.equal(normalizedSubstage('Submission received'),'Intake Received');
+});

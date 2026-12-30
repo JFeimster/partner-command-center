@@ -66,8 +66,9 @@ test('HubSpot contact create 409 re-queries and safely updates the raced contact
   const calls = [];
   const responses = [
     { status: 200, body: { results: [] } },
+    { status: 200, body: { results: [] } },
     { status: 409, body: { message: 'Contact already exists' } },
-    { status: 200, body: { results: [{ id: 'contact-1', properties: { firstname: 'Jane', company: '' } }] } },
+    { status: 200, body: { results: [{ id: 'contact-1', properties: { email:'jane@example.com', firstname: 'Jane', company: '' } }] } },
     { status: 200, body: { id: 'contact-1' } }
   ];
   global.fetch = async (url, options = {}) => {
@@ -107,7 +108,7 @@ test('HubSpot deal create 409 reuses the deal matching the source event', async 
   };
   try {
     const result = await upsertApplicantDeal({ email: 'jane@example.com', name: 'Jane Smith', external_event_id: eventId }, null);
-    assert.equal(result.status, 'updated_after_conflict');
+    assert.equal(result.status, 'preserved_after_conflict');
     assert.equal(result.deal_id, 'deal-1');
     assert.equal(calls.filter((call) => call.method === 'POST' && call.url.endsWith('/crm/v3/objects/deals')).length, 1);
   } finally {
@@ -140,4 +141,40 @@ test('HubSpot does not create or guess a deal when applicant email matches multi
     if (previousToken === undefined) delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;
     else process.env.HUBSPOT_PRIVATE_APP_TOKEN = previousToken;
   }
+});
+
+test('verified alternate email reuses primary contact without changing populated profile', async () => {
+  const previousToken=process.env.HUBSPOT_PRIVATE_APP_TOKEN, previousFetch=global.fetch;
+  process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';
+  const calls=[];
+  global.fetch=async(url,options={}) => {
+    calls.push(options.method);
+    return new Response(JSON.stringify({results:[{id:'alias',properties:{
+      email:'primary@example.com',hs_additional_emails:'other@example.com;alias@example.com',
+      firstname:'Jane',lastname:'Smith',city:'Austin',state:'TX'
+    }}]}),{status:200});
+  };
+  try {
+    const result=await upsertApplicantContact({email:'alias@example.com',name:'Jane Smith',city:'Dallas',state:'TX'});
+    assert.equal(result.primary_email,'primary@example.com');assert.equal(result.contact_id,'alias');
+    assert.deepEqual(calls,['POST']);
+  } finally {global.fetch=previousFetch; if(previousToken===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=previousToken;}
+});
+test('same-name different address cannot silently create a contact', async () => {
+  const previousToken=process.env.HUBSPOT_PRIVATE_APP_TOKEN,previousFetch=global.fetch;
+  process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';let count=0;
+  global.fetch=async()=>new Response(JSON.stringify({results:++count===1?[]:[{id:'existing',properties:{email:'other@example.com'}}]}),{status:200});
+  try {await assert.rejects(upsertApplicantContact({email:'new@example.com',name:'Jane Smith'}),{code:'hubspot_applicant_identity_ambiguous'});assert.equal(count,2);}
+  finally {global.fetch=previousFetch;if(previousToken===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=previousToken;}
+});
+
+test('historical replay may retain CRM profile but never creates an active deal', async()=>{
+ const oldFetch=global.fetch,oldToken=process.env.HUBSPOT_PRIVATE_APP_TOKEN;
+ process.env.HUBSPOT_PRIVATE_APP_TOKEN='test-token';const calls=[];
+ global.fetch=async(url,opts)=>{calls.push(String(url));return new Response(JSON.stringify({results:[]}),{status:200})};
+ try {
+   const r=await upsertApplicantDeal({email:'old@example.com',name:'Old Applicant'},'contact-1',{historical_replay:true});
+   assert.equal(r.reason,'historical_record_only');assert.equal(r.deal_id,null);
+   assert.ok(calls.every(url=>url.endsWith('/search')));
+ }finally{global.fetch=oldFetch;if(oldToken===undefined)delete process.env.HUBSPOT_PRIVATE_APP_TOKEN;else process.env.HUBSPOT_PRIVATE_APP_TOKEN=oldToken;}
 });
