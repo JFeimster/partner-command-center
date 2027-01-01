@@ -7,6 +7,7 @@ const { upsertApplicantContact, upsertApplicantDeal, createApplicantProvenanceNo
 const { syncApplicant, findApplicantSyncContext, findApplicantIdentityByName, isCaseStartEvent, verifyApplicantSourceEvidence } = require('../lib/google-sheets-sync');
 const {isTerminalCaseStatus}=require('../lib/funding-status-mapping');
 const { upsertEmailFundingLead } = require('../lib/notion/funding-leads');
+const { observeIntake } = require('../lib/funding-giggle-recovery');
 const { validationError, unauthorized, methodNotAllowed, sendJson, created, success } = require('../lib/response');
 
 function failureResult(error) {
@@ -217,7 +218,13 @@ module.exports = async function applicantEmailIngest(req, res) {
     contactProvenance=await createApplicantProvenanceNote(applicant,hubspotContact.contact_id,{trustedWorker,replay,terminal,canCreate:durable===true});
   }
 
+  // Independent recovery event queue; only fresh, verified forwarded Giggle notices
+  // and exact existing applicant/deal identities are eligible for E02.
+  const giggleRecovery=await capture(()=>observeIntake({
+    body,applicant,parsed,context:existingSheetContext,contact:hubspotContact,deal:hubspotDeal,sheets
+  }));
   const persistence = {
+    giggle_recovery: giggleRecovery,
     hubspot_contact: hubspotContact,
     hubspot_contact_provenance:contactProvenance,
     hubspot_deal: hubspotDeal,
