@@ -59,12 +59,19 @@
     },
     "api/wix-sync.js": {
       "maxDuration": 60
+    },
+    "api/funding-giggle-dispatch.js": {
+      "maxDuration": 60
     }
   },
   "crons": [
     {
       "path": "/api/wix-sync",
       "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/funding-giggle-dispatch",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
