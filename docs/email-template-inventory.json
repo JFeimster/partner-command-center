@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.6.0",
+  "registry_version": "1.7.0",
   "title": "Moonshine Capital Email Template Inventory",
   "generated_at": "2027-01-01",
   "source_inventory": {
@@ -81,7 +81,7 @@
         "E03"
       ],
       "status": "native_templates_saved_pending_review",
-      "details": "E02A/B/C approved and published; native drip configured, disabled pending actual event emitter and deduplication. E01/E03 Resend drafts and P04 HubSpot manual template require event integration."
+      "details": "E02A/B/C approved, published and native drip enabled; exact-case intake, private queue and event dispatch deployed; first genuine delivery verification pending. E01/E03 Resend drafts and P04 HubSpot manual template remain available."
     },
     {
       "batch_id": "B04",
@@ -935,8 +935,8 @@
       "category": "case_event",
       "audience": "funding_applicant",
       "priority": "P0",
-      "status": "published",
-      "status_detail": "Three published Resend templates; disabled native automation configured with request-ID matching. Existing sending-only key cannot emit custom events. Source, verified reminders, durable deduplication and CRM logging remain unconnected.",
+      "status": "active",
+      "status_detail": "Three native Resend templates published and automation enabled. Dedicated production event credential and PCC exact-case dispatcher deployed; first genuine event and delivery verification pending.",
       "platform": "resend",
       "send_mode": "automatic",
       "platform_template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
@@ -967,6 +967,13 @@
           "role": "copy_reference",
           "revision": "v1.13",
           "label": "Applicant communications"
+        },
+        {
+          "path": "docs/FUNDING_GIGGLE_RECOVERY.md",
+          "url": "https://github.com/JFeimster/partner-command-center/blob/fa7058c807f4ac5f73ff277d57c4e3a55a80a8f5/docs/FUNDING_GIGGLE_RECOVERY.md",
+          "role": "implementation_reference",
+          "revision": "fa7058c807f4ac5f73ff277d57c4e3a55a80a8f5",
+          "label": "Native recovery implementation"
         }
       ],
       "sender": "jason@distilledfunding.com",
@@ -1009,9 +1016,9 @@
         "source": "Authentic Giggle pending bank connection notice; canonical matched request",
         "identity_key": "request_id",
         "required_evidence": "Exact current case and verified unfinished bank connection; no generic referral routing",
-        "contract_status": "native_automation_configured_disabled_emitter_not_connected",
+        "contract_status": "deployed_native_automation_enabled_first_genuine_delivery_pending",
         "description": "Provider-confirmed Giggle bank connection pending",
-        "execution_owner": null
+        "execution_owner": "partner-command-center authenticated provider intake + native Resend"
       },
       "timing": {
         "description": "E02A on verified pending; E02B next morning at 7:35 AM local; E02C day 3 at 7:35 AM local; each reminder requires verified still-pending state",
@@ -1066,7 +1073,7 @@
         "contact_match": "exact_existing_contact_verified_email",
         "deal_match": "canonical_request_or_existing_deal_id",
         "owner_id": null,
-        "verification_status": "not_connected; exact existing contact/deal timeline logging required",
+        "verification_status": "Backend records native event acceptance to exact existing contact and deal; delivery requires native run verification.",
         "recommended": true
       },
       "tracking": {
@@ -1076,7 +1083,7 @@
         "reply": null,
         "provider": "resend",
         "webhook_url": null,
-        "verification_status": "Domain open/click tracking verified; three template previews verified; no dispatch yet."
+        "verification_status": "Native workflow enabled and deployment ready; first genuine event/delivery pending."
       },
       "idempotency_key": "E02/{request_id}/{step}",
       "retention": null,
@@ -1092,7 +1099,7 @@
       "approved_at": "2027-01-01",
       "review_status": "approved",
       "last_verified_at": "2027-01-01",
-      "notes": "E02 is the stable catalog ID for the three-step Giggle-specific drip; it must not be dispatched for generic referrals or mere advancement to Giggle. Native graph waits for independently verified same-request followup_due and final_due events; absent event exits after one week. Do not replay historical applications. Existing send-only API key cannot invoke the events endpoint; do not broaden credentials without authorization. Affiliate attribution persistence on the resume portal remains unconfirmed.",
+      "notes": "E02 is the stable catalog ID for the three-step Giggle-specific drip. Fresh verified original pending notice, exact existing CRM case only; mere routing is not pending. Dedicated production-only credential stored; receipt key unchanged. Existing private platform-core ledger prevents duplicate requests. Targeted case checks authorize followup_due and final_due; no dashboard polling. No historical enrollment or actual applicant sends during setup. Referral attribution persistence on resume portal remains unconfirmed.",
       "media_assets": [
         {
           "kind": "signature_banner",
@@ -1123,7 +1130,7 @@
           "trigger_event": "funding.giggle.bank_connection.pending",
           "timing": "Verified pending bank connection",
           "status": "published",
-          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "dispatch_state": "deployed_enabled_first_real_event_pending",
           "media": [
             "https://media1.tenor.com/m/hh6n7Ou_OnUAAAAC/math-hangover.gif",
             "https://www.distilledfunding.com/group/funding-applicants-hub"
@@ -1138,7 +1145,7 @@
           "trigger_event": "funding.giggle.bank_connection.followup_due",
           "timing": "Next morning at 7:35 AM recipient-local, if still pending",
           "status": "published",
-          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "dispatch_state": "deployed_enabled_first_real_event_pending",
           "media": [
             "https://youtu.be/s30D-KrvtQY",
             "https://www.distilledfunding.com/post/giggle-finance-plaid-bank-connection"
@@ -1153,7 +1160,7 @@
           "trigger_event": "funding.giggle.bank_connection.final_due",
           "timing": "Day 3 at 7:35 AM recipient-local, if still pending",
           "status": "published",
-          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "dispatch_state": "deployed_enabled_first_real_event_pending",
           "media": []
         }
       ]
