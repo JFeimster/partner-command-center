@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.5.0",
+  "registry_version": "1.6.0",
   "title": "Moonshine Capital Email Template Inventory",
-  "generated_at": "2026-12-30T13:02:00Z",
+  "generated_at": "2027-01-01",
   "source_inventory": {
     "path": "email-template-inventory.md",
     "version": "1.0",
@@ -81,7 +81,7 @@
         "E03"
       ],
       "status": "native_templates_saved_pending_review",
-      "details": "E01/E02/E03 native Resend drafts and P04 HubSpot manual template saved. Four of five HubSpot slots used; no new sender activation."
+      "details": "E02A/B/C approved and published; native drip configured, disabled pending actual event emitter and deduplication. E01/E03 Resend drafts and P04 HubSpot manual template require event integration."
     },
     {
       "batch_id": "B04",
@@ -929,22 +929,32 @@
     },
     {
       "template_id": "E02",
-      "name": "Bank connection pending",
+      "name": "Giggle bank connection recovery",
       "slug": "e02-bank-connection-pending",
-      "version": "1.0",
+      "version": "2.0",
       "category": "case_event",
       "audience": "funding_applicant",
       "priority": "P0",
-      "status": "native_draft",
-      "status_detail": "Native Resend draft saved; awaiting copy approval and event integration",
+      "status": "published",
+      "status_detail": "Three published Resend templates; disabled native automation configured with request-ID matching. Existing sending-only key cannot emit custom events. Source, verified reminders, durable deduplication and CRM logging remain unconnected.",
       "platform": "resend",
       "send_mode": "automatic",
       "platform_template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
       "platform_url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
       "access_links": [
         {
-          "label": "Edit E02",
+          "label": "Edit E02A",
           "url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
+          "kind": "existing_record_or_editor"
+        },
+        {
+          "label": "Edit E02B",
+          "url": "https://resend.com/templates/c8439a62-8436-4a89-bac3-fcc9e8348565/editor",
+          "kind": "existing_record_or_editor"
+        },
+        {
+          "label": "Edit E02C",
+          "url": "https://resend.com/templates/509dc427-88d0-4253-a63d-a159a4455e97/editor",
           "kind": "existing_record_or_editor"
         }
       ],
@@ -959,21 +969,22 @@
           "label": "Applicant communications"
         }
       ],
-      "sender": "funding@distilledfunding.com",
+      "sender": "jason@distilledfunding.com",
       "sender_options": [
-        "funding@distilledfunding.com"
+        "jason@distilledfunding.com"
       ],
-      "display_name": "The Funding Desk",
+      "display_name": "Jason Feimster | Moonshine Capital",
       "reply_to": "jason@distilledfunding.com",
-      "signature_id": null,
-      "subject": "Your funding request: one more step",
+      "signature_id": "moonshine-founder-signature-v9-website-highlight-email",
+      "subject": "You did the hard part. Now let’s make the robots earn their keep. 🤖",
       "preview_text": null,
       "body_format": "html",
       "body_source": {
         "type": "native_template",
         "platform": "resend",
         "template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
-        "url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor"
+        "url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
+        "verified_layout": "All three native HTML previews inspected for 16px paragraph margins, distinct signature and responsive media."
       },
       "variables": [
         {
@@ -987,55 +998,66 @@
         {
           "key": "SECURE_CONNECTION_URL",
           "type": "string",
-          "required": true,
-          "fallback": null,
-          "source": "Verified exact applicant-specific current secure connection URL",
+          "required": false,
+          "fallback": "https://flash.gigglefinance.com/customer/login",
+          "source": "Verified shared Giggle login portal, not a new application",
           "binding": "native_template_variable"
         }
       ],
       "trigger": {
-        "event": "funding.bank_connection.pending",
-        "source": "Provider case status",
-        "identity_key": "request_id + connection_step",
-        "required_evidence": "Verified unfinished connection",
-        "contract_status": "native_template_saved_event_source_not_connected",
-        "description": "Applicant · live provider status confirms bank connection unfinished"
+        "event": "funding.giggle.bank_connection.pending",
+        "source": "Authentic Giggle pending bank connection notice; canonical matched request",
+        "identity_key": "request_id",
+        "required_evidence": "Exact current case and verified unfinished bank connection; no generic referral routing",
+        "contract_status": "native_automation_configured_disabled_emitter_not_connected",
+        "description": "Provider-confirmed Giggle bank connection pending",
+        "execution_owner": null
       },
       "timing": {
-        "description": "On verified stall; one reminder after 24–48h if still pending",
+        "description": "E02A on verified pending; E02B next morning at 7:35 AM local; E02C day 3 at 7:35 AM local; each reminder requires verified still-pending state",
         "delay_minutes": null,
         "local_window_start": null,
         "local_window_end": null,
         "submission_cutoff": null,
-        "overnight_send_time": null,
-        "timezone_rule": null,
+        "overnight_send_time": "07:35",
+        "timezone_rule": "verified_recipient_local",
         "days": null,
         "delay_min_days": null,
         "delay_max_days": null,
-        "anchor_event": null
+        "anchor_event": "verified_pending"
       },
       "eligibility": [
-        "confirmed_relevant_transactional_context",
         "recipient_identity_verified",
-        "Verified unfinished connection"
+        "canonical_request_id_verified",
+        "current_giggle_bank_connection_pending"
       ],
       "stop_conditions": [
         "duplicate_send",
         "withdrawal_or_opt_out",
         "bank_connection_complete",
-        "provider_status_changed"
+        "provider_status_changed",
+        "applicant_replied",
+        "appointment_booked"
       ],
       "sequence_id": "funding_applicant_communications",
       "sequence_step": null,
       "next_template_ids": [],
       "cta_links": [
         {
-          "label": "Complete bank connection",
-          "url": null,
+          "label": "Resume existing Giggle application",
+          "url": "https://flash.gigglefinance.com/customer/login",
           "kind": "secure_connection",
+          "affiliate_attribution": "original referral persistence not verified",
+          "verified_at": "2027-01-01",
+          "requires_runtime_resolution": false
+        },
+        {
+          "label": "Funding Applicants Hub",
+          "url": "https://www.distilledfunding.com/group/funding-applicants-hub",
+          "kind": "community",
           "affiliate_attribution": null,
-          "verified_at": null,
-          "requires_runtime_resolution": true
+          "verified_at": "2027-01-01",
+          "requires_runtime_resolution": false
         }
       ],
       "crm_logging": {
@@ -1044,7 +1066,7 @@
         "contact_match": "exact_existing_contact_verified_email",
         "deal_match": "canonical_request_or_existing_deal_id",
         "owner_id": null,
-        "verification_status": null,
+        "verification_status": "not_connected; exact existing contact/deal timeline logging required",
         "recommended": true
       },
       "tracking": {
@@ -1054,9 +1076,9 @@
         "reply": null,
         "provider": "resend",
         "webhook_url": null,
-        "verification_status": "Domain open/click tracking verified; template dispatch not active."
+        "verification_status": "Domain open/click tracking verified; three template previews verified; no dispatch yet."
       },
-      "idempotency_key": "E02/{request_id + connection_step}",
+      "idempotency_key": "E02/{request_id}/{step}",
       "retention": null,
       "format_qa": {
         "paragraph_spacing": "explicit_blank_lines_or_rendered_html_margins",
@@ -1064,14 +1086,77 @@
         "links": "verify_destination_and_affiliate_attribution",
         "images": "responsive_and_captioned_where_relevant",
         "mobile_preview": "required_before_first_send_or_material_revision",
-        "verification_status": "Native rendered preview inspected; 16px prose margins; verify actual runtime link rendering before activation"
+        "verification_status": "All three native rendered previews verified 2027-01-01"
       },
-      "updated_at": "2026-12-30",
-      "approved_at": null,
-      "review_status": "draft_pending_review",
-      "last_verified_at": "2026-12-30",
-      "notes": "Verified provider pending bank connection and current exact applicant-specific secure connection URL. One follow-up on verified stall and at most one reminder after 24–48 hours if still pending. No generic affiliate link substitution; validate real secure link behavior before automation.",
-      "media_assets": []
+      "updated_at": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "review_status": "approved",
+      "last_verified_at": "2027-01-01",
+      "notes": "E02 is the stable catalog ID for the three-step Giggle-specific drip; it must not be dispatched for generic referrals or mere advancement to Giggle. Native graph waits for independently verified same-request followup_due and final_due events; absent event exits after one week. Do not replay historical applications. Existing send-only API key cannot invoke the events endpoint; do not broaden credentials without authorization. Affiliate attribution persistence on the resume portal remains unconfirmed.",
+      "media_assets": [
+        {
+          "kind": "signature_banner",
+          "url": "https://6891090.fs1.hubspotusercontent-na1.net/hubfs/6891090/Moonshine%20Capital/Email%20Brand%20Assets/moonshine-founder-signature-v9-website-highlight-email.jpg",
+          "display_width_px": 600,
+          "responsive": true
+        },
+        {
+          "kind": "gif",
+          "url": "https://media1.tenor.com/m/hh6n7Ou_OnUAAAAC/math-hangover.gif",
+          "display_width_px": 460,
+          "responsive": true
+        },
+        {
+          "kind": "video_thumbnail",
+          "url": "https://i.ytimg.com/vi/s30D-KrvtQY/hqdefault.jpg",
+          "destination": "https://youtu.be/s30D-KrvtQY",
+          "responsive": true
+        }
+      ],
+      "sequence_variants": [
+        {
+          "id": "E02A",
+          "name": "E02A | Make the robots earn their keep",
+          "platform_template_id": "25ca26d9-43d2-4442-86f4-9f6c3dccb042",
+          "platform_url": "https://resend.com/templates/25ca26d9-43d2-4442-86f4-9f6c3dccb042/editor",
+          "subject": "You did the hard part. Now let’s make the robots earn their keep. 🤖",
+          "trigger_event": "funding.giggle.bank_connection.pending",
+          "timing": "Verified pending bank connection",
+          "status": "published",
+          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "media": [
+            "https://media1.tenor.com/m/hh6n7Ou_OnUAAAAC/math-hangover.gif",
+            "https://www.distilledfunding.com/group/funding-applicants-hub"
+          ]
+        },
+        {
+          "id": "E02B",
+          "name": "E02B | Bank connection trust",
+          "platform_template_id": "c8439a62-8436-4a89-bac3-fcc9e8348565",
+          "platform_url": "https://resend.com/templates/c8439a62-8436-4a89-bac3-fcc9e8348565/editor",
+          "subject": "Would you trust a stranger on the internet with your bank account? 😏",
+          "trigger_event": "funding.giggle.bank_connection.followup_due",
+          "timing": "Next morning at 7:35 AM recipient-local, if still pending",
+          "status": "published",
+          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "media": [
+            "https://youtu.be/s30D-KrvtQY",
+            "https://www.distilledfunding.com/post/giggle-finance-plaid-bank-connection"
+          ]
+        },
+        {
+          "id": "E02C",
+          "name": "E02C | Are we still in the capital business?",
+          "platform_template_id": "509dc427-88d0-4253-a63d-a159a4455e97",
+          "platform_url": "https://resend.com/templates/509dc427-88d0-4253-a63d-a159a4455e97/editor",
+          "subject": "{{{APPLICANT_FIRST_NAME}}}, are we still in the capital business?",
+          "trigger_event": "funding.giggle.bank_connection.final_due",
+          "timing": "Day 3 at 7:35 AM recipient-local, if still pending",
+          "status": "published",
+          "dispatch_state": "disabled_native_automation_pending_source_integration",
+          "media": []
+        }
+      ]
     },
     {
       "template_id": "E03",
